@@ -47,6 +47,15 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: python -m lab.run_daily
 
+      - name: Зведення в Telegram
+        if: always() && steps.gate.outputs.run == 'true'
+        continue-on-error: true            # Telegram не має ламати запуск і оновлення сторінки
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PYTHONIOENCODING: utf-8
+        run: python -m lab.notify
+
       - name: Зберегти дані в репозиторій
         if: always() && steps.gate.outputs.run == 'true'   # навіть при збої — щоб не втратити облік витрат
         run: |

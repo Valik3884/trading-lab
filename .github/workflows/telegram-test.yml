@@ -1,0 +1,26 @@
+name: Тест Telegram
+
+# Лише вручну: Actions → «Тест Telegram» → Run workflow. Надсилає тестове зведення з поточних даних.
+# Нічого не аналізує, не витрачає ШІ і не змінює data/.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Надіслати тестове повідомлення
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PYTHONIOENCODING: utf-8
+        run: python -m lab.notify --test-telegram

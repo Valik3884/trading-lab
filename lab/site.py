@@ -38,7 +38,8 @@ def _num(x):
         return None
 
 
-def build(data=ROOT / "data"):
+def collect(data=ROOT / "data"):
+    """Усі дані сторінки (той самий словник, що й data.json) — використовує і lab/notify.py."""
     state = _json(data / "state.json")
     stats = _json(data / "stats.json", {})
     spend = _json(data / "spend.json", {"days": {}, "months": {}})
@@ -126,13 +127,19 @@ def build(data=ROOT / "data"):
                colors=COLORS, labels={s: c["label"] for s, c in STRATEGIES.items()},
                veto={s: list(c["veto_on"]) for s, c in STRATEGIES.items()},
                cats=cats, journal=items, backtest=backtest)
+    return out
+
+
+def build(data=ROOT / "data"):
+    out = collect(data)
+    items, signals = out["journal"], out["signals"]
     SITE.mkdir(exist_ok=True)
     for f in SITE.iterdir():                    # очищаємо вміст (саму папку може тримати локальний сервер)
         shutil.rmtree(f) if f.is_dir() else f.unlink()
     shutil.copy(ROOT / "web" / "index.html", SITE / "index.html")
     (SITE / "data.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     (SITE / ".nojekyll").write_text("")
-    print(f"site/: {len(items)} записів журналу, сигналів {len(signals)}")
+    print(f"site/: {len(items)} записів журналу, сигналів {signals}")
 
 
 if __name__ == "__main__":
