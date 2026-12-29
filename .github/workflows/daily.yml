@@ -6,9 +6,14 @@ on:
     - cron: "0 8 * * *"    # 09:00 Варшава взимку (UTC+1)
     - cron: "0 10 * * *"   # резерв, якщо GitHub затримав запуск; зайве відсіює lab/gate.py
   workflow_dispatch:        # ручний запуск: Actions → Щоденний запуск → Run workflow
+  push:
+    branches: [main]
+    paths: ["web/**", "lab/site.py"]   # зміни сторінки — лише перебудувати її, без запуску бота
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: daily
@@ -18,6 +23,8 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    outputs:
+      ran: ${{ steps.gate.outputs.run }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -30,7 +37,8 @@ jobs:
         id: gate
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then python -m lab.gate
-          else echo "run=true" >> "$GITHUB_OUTPUT"; fi
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "run=true" >> "$GITHUB_OUTPUT"
+          else echo "run=false" >> "$GITHUB_OUTPUT"; fi
 
       - name: Позиції, сигнали, ШІ, журнал
         if: steps.gate.outputs.run == 'true'
@@ -49,3 +57,22 @@ jobs:
           git commit -m "Дані $(date -u +%F)"
           git pull --rebase
           git push
+
+      - name: Зібрати сторінку
+        if: steps.gate.outputs.run == 'true' || github.event_name == 'push'
+        run: python -m lab.site
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.gate.outputs.run == 'true' || github.event_name == 'push'
+        with:
+          path: site
+
+  deploy:
+    needs: run
+    if: needs.run.outputs.ran == 'true' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

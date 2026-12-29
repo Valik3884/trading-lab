@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F6F2">
+<title>Trading Lab — віртуальний тест</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F6F2;--card:#FFFFFF;--line:#E6E4DD;--line2:#D9D6CC;--ink:#14171A;--ink2:#646E78;--ink3:#6B747E;
+  --win:#047857;--loss:#B91C1C;--win-line:#059669;--loss-line:#DC2626;--win-bg:#E7F6EF;--loss-bg:#FDECEC;
+  --gold:#B45309;--gold-bg:#FEF3C7;--gold-line:#D97706;--chip:#EFEDE6;--track:#EFEDE6;--soft:#FBFAF7;
+  --tip-bg:#14171A;--tip-ink:#fff;--shadow:0 1px 2px rgba(20,23,26,.04);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+.n,.big,td,.res,.pill,.meta{font-variant-numeric:tabular-nums}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button{font-family:inherit}
+
+/* шапка */
+header{padding:calc(20px + env(safe-area-inset-top)) 0 4px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:34px;height:34px;border-radius:9px;border:1px solid var(--line2);background:var(--card);display:grid;place-items:center;color:var(--ink);flex:none}
+.logo svg{width:18px;height:18px}
+h1{margin:0;font-size:18px;font-weight:700;letter-spacing:-.2px}
+.sub{color:var(--ink2);font-size:13px}
+.pill{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--card);
+  color:var(--ink2);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:500;white-space:nowrap}
+.pill b{color:var(--ink);font-weight:600}
+.status{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--ink2);font-size:13px;flex-wrap:wrap}
+.status i{width:6px;height:6px;border-radius:50%;background:var(--win-line);box-shadow:0 0 0 3px var(--win-bg);flex:none}
+.status span{flex:1;min-width:0}
+
+/* вкладки */
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px}
+.tabs-in{display:flex;gap:4px;background:#EFEDE6;border:1px solid var(--line);border-radius:12px;padding:4px}
+.tab{flex:1;border:0;background:transparent;color:#5A636D;border-radius:9px;padding:9px 8px;font-weight:600;font-size:14px;cursor:pointer}
+.tab small{display:block;font-weight:400;font-size:11.5px;margin-top:1px}
+.tab[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:0 1px 2px rgba(20,23,26,.12)}
+.tab[aria-selected=true] small{color:rgba(255,255,255,.72)}
+
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}
+h2{font-size:14px;font-weight:600;margin:0 0 14px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+h2 .hint{font-weight:400;color:var(--ink3);font-size:12.5px;margin-left:auto}
+.muted{color:var(--ink2)}
+.pos{color:var(--win)}.neg{color:var(--loss)}
+.empty{color:var(--ink2);font-size:14px;line-height:1.6;background:var(--soft);border:1px dashed var(--line2);border-radius:11px;padding:16px;text-align:center}
+.banner{background:var(--gold-bg);color:#7C3E06;border:1px solid #F5DFA8;border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0}
+
+/* картки рахунків */
+.accs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+@media(max-width:660px){.accs{grid-template-columns:1fr}}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.acc .name{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.acc .risk{margin-left:auto;font-weight:400;font-size:12px;color:var(--ink3)}
+.big{font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1.15;margin:8px 0 6px}
+.kv{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--ink2)}
+.delta{border-radius:7px;padding:2px 8px;font-weight:600;background:var(--chip);color:var(--ink2)}
+.delta.pos{background:var(--win-bg);color:var(--win)}.delta.neg{background:var(--loss-bg);color:var(--loss)}
+.meter{height:5px;background:var(--track);border-radius:99px;overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;background:var(--ink3);border-radius:99px}
+.cap{font-size:12px;color:var(--ink3);margin-top:6px;display:flex;justify-content:space-between;gap:8px}
+@media(max-width:660px){
+  .acc{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:14px}
+  .acc .name{grid-column:1/-1}
+  .big{font-size:26px;margin:4px 0 0}
+  .acc .kv{justify-content:flex-end}
+  .acc .meter,.acc .cap{grid-column:1/-1}
+}
+
+/* графік */
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.lg{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:8px;
+  padding:5px 10px;font-size:13px;cursor:pointer}
+.lg .sw{width:14px;height:3px;border-radius:2px}
+.lg .sw.dash{background:repeating-linear-gradient(90deg,var(--c) 0 4px,transparent 4px 7px)!important}
+.lg[aria-pressed=false]{color:var(--ink3);background:var(--soft)}
+.lg[aria-pressed=false] .sw{opacity:.25}
+.chart{position:relative;touch-action:pan-y}
+.chart svg{display:block;width:100%;height:230px;overflow:visible}
+.chart text{font-size:11px;fill:var(--ink3);font-variant-numeric:tabular-nums}
+.tip{position:absolute;pointer-events:none;background:var(--tip-bg);color:var(--tip-ink);font-size:12.5px;border-radius:8px;padding:7px 10px;
+  white-space:nowrap;display:none;z-index:2;line-height:1.5}
+.tip .r{display:flex;align-items:center;gap:6px}
+.tip .r b{margin-left:auto;padding-left:12px;font-weight:600}
+
+/* вето */
+.lead{font-size:16px;font-weight:600;line-height:1.45;margin:0 0 12px}
+.vrows{display:grid;gap:8px}
+.vrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:13.5px}
+.vrow .s{display:flex;align-items:center;gap:8px;font-weight:600}
+.vrow .v{text-align:right;font-weight:600}
+.vrow .d{grid-column:1/-1;font-size:12.5px;color:var(--ink3)}
+
+/* акордеон */
+details.acc2{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:12px 0;box-shadow:var(--shadow);overflow:hidden}
+details.acc2>summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px}
+details.acc2>summary::-webkit-details-marker{display:none}
+details.acc2>summary .hint{font-weight:400;color:var(--ink3);font-size:12.5px;margin-left:auto}
+details.acc2>summary .chev{transition:transform .2s;color:var(--ink3)}
+details.acc2[open]>summary .chev{transform:rotate(180deg)}
+.acc2 .body{padding:0 18px 18px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-size:12px;color:var(--ink3);font-weight:500;text-align:right;padding:0 4px 8px;border-bottom:1px solid var(--line)}
+td{text-align:right;padding:10px 4px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{white-space:nowrap}
+@media(max-width:420px){table{font-size:12.5px}th,td{padding-left:3px;padding-right:3px}}
+tr:last-child td{border-bottom:0}
+td .dot{display:inline-block;margin-right:7px;vertical-align:1px}
+.tt{font-size:12.5px;color:var(--ink2);margin:16px 0 8px;font-weight:600}
+.tt:first-child{margin-top:0}
+.note{font-size:12.5px;color:var(--ink3);margin-top:12px;line-height:1.55}
+
+/* журнал */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1px solid var(--line2);background:transparent;color:var(--ink2);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:500;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip .c{opacity:.6;margin-left:4px}
+.chips.sub .chip{padding:4px 10px;font-size:12.5px}
+.item{border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden;background:var(--card);box-shadow:inset 3px 0 0 var(--line2)}
+.item.t-win{box-shadow:inset 3px 0 0 var(--win-line)}.item.t-loss{box-shadow:inset 3px 0 0 var(--loss-line)}
+.item.t-open{box-shadow:inset 3px 0 0 var(--gold-line)}
+.item.t-shadow,.item.t-filtered{background:var(--soft)}
+.item summary{list-style:none;cursor:pointer;padding:13px 15px;display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:center}
+.item summary::-webkit-details-marker{display:none}
+.row1{grid-column:1/-1;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink2);flex-wrap:wrap}
+.row1 .when{margin-left:auto}
+.asset{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+.badge{font-size:11px;font-weight:600;letter-spacing:.3px;border:1px solid var(--line2);border-radius:5px;padding:1px 6px;color:var(--ink2)}
+.badge.long{color:var(--win);border-color:#BFE3D2}.badge.short{color:var(--loss);border-color:#F3C9C9}
+.badge.gray{background:var(--chip);border-color:var(--chip);color:var(--ink2)}
+.badge.amber{background:var(--gold-bg);border-color:var(--gold-bg);color:var(--gold)}
+.res{text-align:right;font-weight:700;font-size:15px}
+.res small{display:block;font-weight:500;font-size:12px;color:var(--ink3)}
+.res.dim{color:var(--ink2);font-weight:600}
+.more{padding:0 15px 15px;font-size:13.5px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 14px;padding-top:10px;border-top:1px solid var(--line)}
+.grid2 div span{display:block;font-size:11.5px;color:var(--ink3)}
+.grid2 div b{font-weight:600;font-variant-numeric:tabular-nums}
+.aibox{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--soft)}
+.aibox .h{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-bottom:6px}
+.aibox p{margin:6px 0 0;line-height:1.5}
+.aibox .da{border-left:3px solid var(--gold-line);padding-left:10px;margin-top:10px}
+.aibox .da b{display:block;font-size:12px;color:var(--gold);margin-bottom:2px}
+.lvl-LOW{color:var(--win);border-color:#BFE3D2}.lvl-MEDIUM{color:var(--gold);border-color:#F5DFA8}
+.lvl-HIGH{color:var(--loss);border-color:#F3C9C9}.lvl-CRITICAL{color:#fff;background:var(--loss);border-color:var(--loss)}
+.btn{display:block;width:100%;margin-top:10px;border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:10px;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
+footer{color:var(--ink3);font-size:12.5px;line-height:1.6;margin-top:18px}
+footer a{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="top">
+    <div class="logo"><svg viewBox="0 0 24 24" class="i" style="width:18px;height:18px"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg></div>
+    <div><h1>Trading Lab</h1><div class="sub">Віртуальний тест · без реальних грошей</div></div>
+    <span class="pill" id="aipill" title="Витрати на ШІ цього місяця">ШІ: <b>$0.00</b> / $5.00</span>
+  </div>
+  <div class="status" id="status"><i></i><span>Завантаження…</span></div>
+</header>
+
+<div class="tabs"><div class="tabs-in" role="tablist">
+  <button class="tab" role="tab" data-cat="core" aria-selected="true">Core<small>Крипта</small></button>
+  <button class="tab" role="tab" data-cat="test" aria-selected="false">Test<small>Акції США</small></button>
+</div></div>
+
+<div id="banner"></div>
+<div class="accs" id="accs"></div>
+
+<section>
+  <h2>Баланс у часі <span class="hint" id="charthint"></span></h2>
+  <div class="legend" id="legend"></div>
+  <div class="chart" id="chart"></div>
+</section>
+
+<section>
+  <h2>Користь вето ШІ <span class="hint">тіньові угоди</span></h2>
+  <div id="veto"></div>
+</section>
+
+<details class="acc2" id="det-metrics">
+  <summary>Деталі стратегій <span class="hint">Profit Factor, виграшні, R</span>
+    <svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div class="body" id="metrics"></div>
+</details>
+
+<details class="acc2" id="det-bt">
+  <summary>Перевірка на історії <span class="hint">2024–25 і сліпий 2026</span>
+    <svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div class="body" id="backtest"></div>
+</details>
+
+<section>
+  <h2>Журнал угод <span class="hint" id="jhint"></span></h2>
+  <div class="chips" id="ftype"></div>
+  <div class="chips sub" id="fstrat"></div>
+  <div id="journal"></div>
+</section>
+
+<footer>
+  Кожна з 3 стратегій має окремий рахунок $100 у крипті й окремий в акціях. Сигнали дає математична модель;
+  ШІ лише оцінює ризик і може накласти вето. Тоді угода стає «тіньовою»: ведеться за тими самими правилами, але на баланс не впливає.
+  Так видно, чи допомагає ШІ. Без плеча, з комісіями й funding. Запуск щодня о 09:00 за Варшавою.
+  <br><a href="https://github.com/Valik3884/trading-lab" rel="noopener">Код і правила</a>
+</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const minus=s=>s.replace("-","−");
+const usd=(x,sign)=>x==null?"—":minus((sign&&x>0?"+":"")+(x<0?"-":"")+"$"+Math.abs(x).toFixed(2));
+const pct=(x,sign=true,d=1)=>x==null?"—":minus((sign&&x>0?"+":"")+(x*100).toFixed(d)+"%");
+const rr=x=>x==null?"—":minus((x>0?"+":"")+x.toFixed(2)+"R");
+const cls=x=>x>0?"pos":x<0?"neg":"";
+const MON=["січ","лют","бер","кві","тра","чер","лип","сер","вер","жов","лис","гру"];
+const dshort=s=>{if(!s)return"";const[y,m,d]=s.slice(0,10).split("-");return `${+d} ${MON[m-1]}`;};
+const dfull=s=>{if(!s)return"";const[y,m,d]=s.slice(0,10).split("-");return `${d}.${m}.${y}`;};
+const KIND={core:"crypto",test:"stock"};
+const TYPES=[["all","Усі"],["open","Відкриті"],["closed","Закриті"],["shadow","Тіньові (вето ШІ)"],["filtered","Відсіяні волатильністю"]];
+const TYPE_OF={open:"open",pending:"open",closed:"closed",shadow:"shadow",shadow_open:"shadow",shadow_pending:"shadow",filtered:"filtered"};
+const EXIT={"рухомий стоп":"рухомий стоп (у плюсі)","стоп":"стоп","геп через стоп":"геп через стоп","відскок":"вихід на відскоку","час":"максимальний час утримання","кінець періоду":"кінець періоду"};
+const VERD={CONFIRM:"підтверджує",WEAKEN:"послаблює",VETO:"вето"};
+const RISKUA={LOW:"низький",MEDIUM:"помірний",HIGH:"високий",CRITICAL:"критичний"};
+let D=null,cat="core",ftype="all",fstrat="all",shown=20,hidden={};
+
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{D=d;init();}).catch(()=>{$("#status").innerHTML="<span>Даних поки немає — сторінка оновиться після першого запуску.</span>";});
+
+function init(){
+  const b=D.budget;
+  $("#aipill").innerHTML=`ШІ: <b>${usd(b.month)}</b> / $${b.monthly_cap.toFixed(2)}`;
+  $("#aipill").title=`Витрати на ШІ цього місяця · аналізів усього: ${b.calls} · денний запобіжник $${b.daily_cap}`;
+  const upd=D.last_run?`Оновлено ${dfull(D.last_run)} о ${D.last_run.slice(11,16)}`:"Ще не запускався";
+  $("#status").innerHTML=`<i></i><span>${upd}${D.started?` · старт ${dfull(D.started)}`:""} · сигналів ${D.signals}, з ШІ ${D.ai_signals}</span>`;
+  if(!D.started)$("#banner").innerHTML=`<div class="banner">Перший автоматичний запуск — о 09:00 за Варшавою. Тоді з’являться 6 рахунків по $${D.start_balance}, а сторінка оновлюватиметься щодня.</div>`;
+  document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{cat=t.dataset.cat;shown=20;
+    document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));render();});
+  let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(chart,120);});
+  render();
+}
+
+function render(){accs();legend();chart();veto();metrics();backtest();filters();journal();}
+
+function accs(){
+  const C=D.cats[cat];
+  $("#accs").innerHTML=C.accounts.map(a=>{
+    const n=a.real.trades||0,need=D.min_trades,w=Math.min(100,n/need*100);
+    const extra=[a.open?`відкрито ${a.open}`:"",a.pending?`заявок ${a.pending}`:""].filter(Boolean).join(" · ");
+    return `<div class="acc">
+      <div class="name"><span class="dot" style="background:${a.color}"></span>${esc(a.label)}<span class="risk">${extra}</span></div>
+      <div class="big n">${usd(a.equity)}</div>
+      <div class="kv"><span class="delta ${cls(a.roi)}">${pct(a.roi)}</span><span>просідання ${pct(a.max_dd,false)}</span></div>
+      <div class="meter"><i style="width:${w}%"></i></div>
+      <div class="cap"><span>${n} / ${need} угод до висновку</span></div>
+    </div>`;}).join("");
+}
+
+function series(){
+  const C=D.cats[cat],out=[];
+  C.accounts.forEach(a=>out.push({key:a.strategy,label:a.label,color:a.color,pts:C.curves[a.strategy]||[],dash:false}));
+  out.push({key:"bench",label:`Купив і тримай ${C.bench}`,color:D.colors.bench,pts:C.curves.bench||[],dash:true});
+  return out;
+}
+
+function legend(){
+  $("#legend").innerHTML=series().map(s=>`<button class="lg" data-k="${s.key}" aria-pressed="${!hidden[s.key]}" style="--c:${s.color}">
+    <span class="sw ${s.dash?"dash":""}" style="background:${s.color}"></span>${esc(s.label)}</button>`).join("");
+  document.querySelectorAll(".lg").forEach(b=>b.onclick=()=>{hidden[b.dataset.k]=!hidden[b.dataset.k];legend();chart();});
+}
+
+function chart(){
+  const box=$("#chart"),S=series().filter(s=>!hidden[s.key]&&s.pts.length);
+  const dates=[...new Set(series().flatMap(s=>s.pts.map(p=>p[0])))].sort();
+  $("#charthint").textContent=dates.length?`${dshort(dates[0])} — ${dshort(dates.at(-1))}`:"";
+  if(dates.length<2){box.innerHTML=`<div class="empty">Графік з’явиться після другого щоденного запуску.<br>Зараз усі рахунки стоять на $${D.start_balance}.</div>`;return;}
+  if(!S.length){box.innerHTML=`<div class="empty">Усі лінії сховано — натисніть на легенду вище.</div>`;return;}
+  const W=box.clientWidth||600,H=230,L=46,R=10,T=10,B=24;
+  const vals=S.flatMap(s=>s.pts.map(p=>p[1])).concat([D.start_balance]);
+  let lo=Math.min(...vals),hi=Math.max(...vals);const pad=Math.max((hi-lo)*.12,0.5);lo-=pad;hi+=pad;
+  const x=i=>L+(W-L-R)*(dates.length===1?0:i/(dates.length-1)),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  const di=Object.fromEntries(dates.map((d,i)=>[d,i]));
+  const ticks=niceTicks(lo,hi,4);
+  let g=ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="#EFEDE6"/><text x="${L-8}" y="${y(t)+4}" text-anchor="end">$${t%1?t.toFixed(1):t}</text>`).join("");
+  g+=`<line x1="${L}" x2="${W-R}" y1="${y(D.start_balance)}" y2="${y(D.start_balance)}" stroke="#D9D6CC" stroke-dasharray="3 3"/>`;
+  const nx=Math.min(5,dates.length);for(let k=0;k<nx;k++){const i=Math.round(k*(dates.length-1)/(nx-1||1));
+    g+=`<text x="${x(i)}" y="${H-6}" text-anchor="${k===0?"start":k===nx-1?"end":"middle"}">${dshort(dates[i])}</text>`;}
+  S.forEach(s=>{const d=s.pts.map((p,j)=>`${j?"L":"M"}${x(di[p[0]]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+    g+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${s.dash?'stroke-dasharray="5 4"':""}/>`;});
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}<line id="cx" y1="${T}" y2="${H-B}" stroke="#14171A" stroke-opacity=".25" style="display:none"/><g id="cd"></g>
+    <rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent" id="hit"/></svg><div class="tip" id="tip"></div>`;
+  const hit=$("#hit"),tip=$("#tip"),cx=$("#cx"),cd=$("#cd");
+  const move=ev=>{const r=box.getBoundingClientRect(),px=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;
+    const i=Math.max(0,Math.min(dates.length-1,Math.round((px-L)/(W-L-R)*(dates.length-1)))),d=dates[i];
+    cx.setAttribute("x1",x(i));cx.setAttribute("x2",x(i));cx.style.display="";
+    const rows=S.map(s=>{const p=s.pts.find(q=>q[0]===d);return p?{s,v:p[1]}:null;}).filter(Boolean);
+    cd.innerHTML=rows.map(o=>`<circle cx="${x(i)}" cy="${y(o.v)}" r="4" fill="${o.s.color}" stroke="#fff" stroke-width="2"/>`).join("");
+    tip.innerHTML=`<div style="opacity:.7;margin-bottom:2px">${dfull(d)}</div>`+rows.map(o=>`<div class="r"><span class="dot" style="background:${o.s.color}"></span>${esc(o.s.label)}<b>${usd(o.v)}</b></div>`).join("");
+    tip.style.display="block";const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,x(i)-tw/2))+"px";tip.style.top="-8px";tip.style.transform="translateY(-100%)";};
+  const out=()=>{tip.style.display="none";cx.style.display="none";cd.innerHTML="";};
+  hit.addEventListener("mousemove",move);hit.addEventListener("touchstart",move,{passive:true});hit.addEventListener("touchmove",move,{passive:true});
+  hit.addEventListener("mouseleave",out);hit.addEventListener("touchend",()=>setTimeout(out,1500));
+}
+function niceTicks(lo,hi,n){const st=[0.5,1,2,2.5,5,10,20,25,50,100];const raw=(hi-lo)/n;const s=st.find(v=>v>=raw)||raw;
+  const out=[];for(let v=Math.ceil(lo/s)*s;v<=hi;v+=s)out.push(+v.toFixed(2));return out;}
+
+function veto(){
+  const C=D.cats[cat],J=D.journal.filter(j=>j.category===cat&&TYPE_OF[j.type]==="shadow");
+  const closed=J.filter(j=>j.type==="shadow"),open=J.length-closed.length,sum=closed.reduce((a,j)=>a+j.pnl,0);
+  let lead;
+  if(!J.length)lead=D.ai_signals?"Тіньових угод поки немає: ШІ ще жодного разу не наклав вето.":"Тіньових угод поки немає — ШІ ще не викликався, бо не було сигналів.";
+  else if(!closed.length)lead=`ШІ заблокував ${J.length} ${plural(J.length,"угоду","угоди","угод")}. Результат буде видно, коли вони закриються.`;
+  else lead=sum<=0?`ШІ заблокував ${J.length} ${plural(J.length,"угоду","угоди","угод")}: вберіг <span class="pos">${usd(-sum)}</span>`
+                 :`ШІ заблокував ${J.length} ${plural(J.length,"угоду","угоди","угод")}: це коштувало <span class="neg">${usd(sum)}</span> упущеного прибутку`;
+  const rows=C.accounts.map(a=>{const sh=a.shadow||{},v=sh.veto_value_r;
+    const n=(sh.trades||0)+(sh.open||0);
+    return `<div class="vrow"><div class="s"><span class="dot" style="background:${a.color}"></span>${esc(a.label)}</div>
+      <div class="v ${n&&sh.trades?cls(v):""}">${sh.trades?(v>=0?"вберіг ":"коштувало ")+rr(Math.abs(v)).replace("+",""):n?"чекаємо":"—"}</div>
+      <div class="d">вето при ризику ${D.veto[a.strategy].map(l=>RISKUA[l]).join(", ")} · тіньових: ${n}${sh.open?` (відкритих ${sh.open})`:""}${sh.trades?` · закритих ${sh.trades}: ${(sh.pnl||0)<=0?"вберегло "+usd(-(sh.pnl||0)):"упущено "+usd(sh.pnl)}`:""}</div></div>`;}).join("");
+  $("#veto").innerHTML=`<p class="lead">${lead}</p><div class="vrows">${rows}</div>
+    <div class="note">Тіньова угода — та, яку стратегія взяла б, але ШІ наклав вето за її правилами. «Вберіг» — тіньові угоди в сумі збиткові, тобто вето було корисним. R — результат у частках ризику угоди: −1R означає програш на повний стоп.</div>`;
+}
+function plural(n,a,b,c){const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c;}
+
+function metrics(){
+  const C=D.cats[cat];
+  const t=`<table><tr><th>Стратегія</th><th>Угод</th><th>Виграш</th><th>PF</th><th>Сума R</th></tr>`+
+    C.accounts.map(a=>{const r=a.real;return `<tr><td><span class="dot" style="background:${a.color}"></span>${esc(a.label)}</td><td>${r.trades||0}</td>
+      <td>${r.win_rate==null?"—":Math.round(r.win_rate*100)+"%"}</td><td>${r.profit_factor??"—"}</td><td class="${cls(r.sum_r)}">${r.trades?rr(r.sum_r):"—"}</td></tr>`;}).join("")+`</table>`;
+  const m=C.marginal,L=D.labels;
+  const mg=[["balanced|conservative","balanced","conservative"],["aggressive|balanced","aggressive","balanced"]].map(([k,a,b])=>
+    `<tr><td>${L[a]} понад ${L[b]}</td><td>${m[k].n}</td><td class="${cls(m[k].sum_r)}">${m[k].n?rr(m[k].sum_r):"—"}</td></tr>`).join("");
+  $("#metrics").innerHTML=`<div class="tt">Живі результати</div>${t}
+    <div class="tt">Додаткові угоди (що дає активність)</div><table><tr><th>Порівняння</th><th>Угод</th><th>Сума R</th></tr>${mg}</table>
+    <div class="note">PF (Profit Factor) — сума виграшів ÷ сума програшів (більше 1 — у плюсі). «Додаткові угоди» — ті, які взяла активніша стратегія, а спокійніша ні; у R, бо ризик на угоду в стратегій різний. До висновку потрібно ~${D.min_trades} угод.</div>`;
+}
+
+function backtest(){
+  const B=D.backtest;if(!B){$("#backtest").innerHTML=`<div class="empty">Немає даних бектесту.</div>`;return;}
+  const tb=(per,title)=>{const x=B[per][cat];
+    return `<div class="tt">${title}</div><table><tr><th>Стратегія</th><th>Прибуток</th><th>Просід.</th><th>Угод</th></tr>`+
+      Object.entries(x.rows).map(([s,r])=>`<tr><td><span class="dot" style="background:${D.colors[s]}"></span>${esc(D.labels[s])}</td>
+        <td class="${cls(r.roi)}">${pct(r.roi)}</td><td>${pct(r.max_dd,false)}</td><td>${r.trades}${r.trades<D.min_trades?" ⚠":""}</td></tr>`).join("")+
+      `<tr><td><span class="dot" style="background:${D.colors.bench}"></span>B&amp;H ${x.bench.asset}</td><td class="${cls(x.bench.roi)}">${pct(x.bench.roi)}</td><td>${pct(x.bench.max_dd,false)}</td><td>—</td></tr></table>`;};
+  $("#backtest").innerHTML=tb("is","2024–2025 — тут підбирали параметри")+tb("oos","2026 — сліпий тест, запущений один раз")+
+    `<div class="note">Без ШІ (модель знає минуле, тому ШІ перевіряємо лише наперед). Кожен рахунок стартує з $100 окремо в кожному періоді. ⚠ — менше ${D.min_trades} угод, висновок ненадійний. B&amp;H — «купив і тримай».</div>`;
+}
+
+function filters(){
+  const J=D.journal.filter(j=>j.category===cat);
+  const cnt=t=>t==="all"?J.filter(j=>j.type!=="filtered").length:J.filter(j=>TYPE_OF[j.type]===t).length;
+  $("#ftype").innerHTML=TYPES.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${ftype===k}">${l}<span class="c">${cnt(k)}</span></button>`).join("");
+  $("#fstrat").innerHTML=[["all","Усі стратегії"],...Object.entries(D.labels)].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${fstrat===k}">${k!=="all"?`<span class="dot" style="display:inline-block;margin-right:6px;background:${D.colors[k]}"></span>`:""}${esc(l)}</button>`).join("");
+  document.querySelectorAll("#ftype .chip").forEach(b=>b.onclick=()=>{ftype=b.dataset.k;shown=20;filters();journal();});
+  document.querySelectorAll("#fstrat .chip").forEach(b=>b.onclick=()=>{fstrat=b.dataset.k;shown=20;filters();journal();});
+}
+
+function journal(){
+  const J=D.journal.filter(j=>j.category===cat&&(ftype==="all"?j.type!=="filtered":TYPE_OF[j.type]===ftype)&&(fstrat==="all"||j.strategy===fstrat));
+  $("#jhint").textContent=J.length?`${J.length} ${plural(J.length,"запис","записи","записів")}`:"";
+  if(!D.journal.filter(j=>j.category===cat).length){
+    $("#journal").innerHTML=`<div class="empty">Сигналів поки немає — усі 3 рахунки ${cat==="core"?"крипти":"акцій"} чекають на вхід, ШІ не викликався.<br>
+      ${cat==="core"?"Модель чекає пробою 55-денного діапазону за трендом.":"Модель чекає короткого провалу (RSI(2) нижче 10) у висхідному тренді."}</div>`;return;}
+  if(!J.length){$("#journal").innerHTML=`<div class="empty">За цим фільтром записів немає.</div>`;return;}
+  $("#journal").innerHTML=J.slice(0,shown).map(card).join("")+(J.length>shown?`<button class="btn" id="morebtn">Показати ще ${Math.min(20,J.length-shown)}</button>`:"");
+  const mb=$("#morebtn");if(mb)mb.onclick=()=>{shown+=20;journal();};
+}
+
+function card(j){
+  const L=D.labels[j.strategy],col=D.colors[j.strategy],sh=j.type.startsWith("shadow");
+  let tcls="t-filtered",res="",tag="";
+  if(j.type==="closed"){tcls=j.pnl>0?"t-win":"t-loss";res=`<div class="res ${cls(j.pnl)}">${usd(j.pnl,true)}<small>${rr(j.r)}</small></div>`;}
+  else if(j.type==="open"){tcls="t-open";tag=`<span class="badge amber">відкрита</span>`;res=`<div class="res ${cls(j.pnl)}">${usd(j.pnl,true)}<small>поки що</small></div>`;}
+  else if(j.type==="pending"){tcls="t-open";tag=`<span class="badge amber">заявка</span>`;res=`<div class="res dim">на відкритті<small>наступної сесії</small></div>`;}
+  else if(sh){tcls="t-shadow";tag=`<span class="badge gray">тіньова</span>`;
+    res=j.type==="shadow"?`<div class="res dim">${usd(j.pnl,true)}<small>${rr(j.r)} без вето</small></div>`:`<div class="res dim">${j.type==="shadow_open"?usd(j.pnl,true):"заявка"}<small>${j.type==="shadow_open"?"відкрита":"тіньова"}</small></div>`;}
+  else if(j.type==="filtered"){tag=`<span class="badge gray">відсіяно</span>`;res=`<div class="res dim">не відкрито<small>волатильність</small></div>`;}
+  const det=[];
+  const add=(k,v)=>{if(v!=null&&v!=="")det.push(`<div><span>${k}</span><b>${v}</b></div>`);};
+  add("Сила сигналу",j.strength!=null?`${j.strength} / 10`:null);
+  if(j.entry_date)add("Вхід",dfull(j.entry_date));
+  add(j.type==="closed"||j.type==="shadow"?"Ціна входу":"Ціна входу",j.entry!=null?fmtp(j.entry):null);
+  if(j.exit!=null)add("Ціна виходу",fmtp(j.exit));
+  if(j.last!=null)add("Остання ціна",fmtp(j.last));
+  if(j.stop!=null)add("Стоп зараз",fmtp(j.stop));
+  if(j.days!=null)add(KIND[j.category]==="stock"?"Торгових днів":"Днів",j.days);
+  if(j.notional!=null)add("Розмір позиції",usd(j.notional));
+  if(j.exit_reason)add("Причина виходу",EXIT[j.exit_reason]||j.exit_reason);
+  if(j.fees!=null)add("Комісії",usd(j.fees));
+  if(j.funding)add("Funding",usd(j.funding,true));
+  if(j.why)add("Чому не відкрито",esc(j.why.replace(/^пропуск: /,"")));
+  const a=j.ai;let aib="";
+  if(a&&a.risk_level){aib=`<div class="aibox"><div class="h">ШІ: <span class="badge lvl-${a.risk_level}">ризик ${RISKUA[a.risk_level]}</span>
+      <span class="badge">${VERD[a.verdict]||esc(a.verdict)}</span>${a.confidence?`<span>впевненість ${a.confidence}/10</span>`:""}</div>
+      ${a.summary?`<p>${esc(a.summary)}</p>`:""}${a.devils_advocate?`<div class="da"><b>Адвокат диявола</b>${esc(a.devils_advocate)}</div>`:""}</div>`;}
+  else if(a&&a.ai_status&&a.ai_status!=="ok")aib=`<div class="aibox"><div class="h">ШІ не перевіряв: ${esc({no_key:"немає ключа",budget:"ліміт бюджету",not_needed:"не потрібно",dry:"тестовий запуск"}[a.ai_status]||a.ai_status)}</div></div>`;
+  const reasons=a&&a.reasons?`<p class="muted" style="margin:10px 0 0;font-size:13px">Чому сигнал: ${esc(a.reasons)}</p>`:"";
+  return `<details class="item ${tcls}"><summary>
+      <div class="row1"><span class="dot" style="background:${col}"></span>${esc(L)} ${tag}<span class="when">${dshort(j.date)}</span></div>
+      <div class="asset">${esc(j.asset)} <span class="badge ${j.side==="LONG"?"long":"short"}">${j.side}</span></div>${res}
+    </summary><div class="more"><div class="grid2">${det.join("")}</div>${reasons}${aib}</div></details>`;
+}
+function fmtp(x){if(x==null)return"—";const a=Math.abs(x);return "$"+(a>=1000?x.toLocaleString("en-US",{maximumFractionDigits:0}).replace(/,/g," "):a>=1?x.toFixed(2):x.toPrecision(4));}
+</script>
+</body>
+</html>

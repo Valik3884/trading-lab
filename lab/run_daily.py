@@ -236,9 +236,14 @@ def main(dry=False, today=None, hist=None, price=None, ai=None, funding=None, qu
     eq_rows = []
     for n, c in journal.accounts():
         A = state["accounts"][journal.acc_key(n, c)]
+        for p in A["open"] + A["shadow"]:                  # для дашборду: поточна ціна і незакритий результат
+            p["last_price"] = last_close[p["asset"]]
+            p["unrealized"] = round(pf.unrealized(p, last_close[p["asset"]]) + p["funding"] - p["fee_in"], 4)
         eq = A["cash"] + sum(pf.unrealized(p, last_close[p["asset"]]) for p in A["open"])
         eq_rows.append(dict(date=today, account=journal.acc_key(n, c), equity=round(eq, 4), cash=round(A["cash"], 4),
                             open=len(A["open"]), shadow_open=len(A["shadow"]), pending=len(A["pending"])))
+    for cat, bm in state["bench"].items():                  # «купив і тримай» — для графіка
+        eq_rows.append(dict(date=today, account=f"bench|{cat}", equity=round(bm["units"] * last_close[bm["asset"]], 4)))
     for e in events:
         log(" ", e)
     log(f"Закрито угод: {len(closed)} | нових сигналів: {len(new)} | на ШІ: {len(need_ai)}")
