@@ -24,18 +24,19 @@ RUN_LOCAL_HOUR = 9           # 09:00 Europe/Warsaw (крипто-свічка д
 HISTORY_DAYS = 180           # глибина історії для бази
 
 # ---------- банк ----------
-START_BALANCE = 1000.0       # віртуальних одиниць: окремий портфель на кожну стратегію × категорію (3 × 2 = 6 рахунків)
+START_BALANCE = 100.0        # віртуальних $ на КОЖЕН рахунок: 3 стратегії × 2 категорії = 6 рахунків
+CURRENCY = "$"               # усі суми на дашборді — у віртуальних доларах
 MAX_TOTAL_NOTIONAL = 1.0     # без плеча: СУМА всіх відкритих позицій портфеля ≤ 100% балансу (правка 2 A/B/C)
 
 # ---------- 3 стратегії на одних сигналах (A/B/C-тест) ----------
-# Розмір позиції = ризик ÷ відстань до стопу; ризик рахується від СТАРТОВОГО балансу (фіксовано).
+# Розмір позиції = ризик ÷ відстань до стопу; ризик рахується від СТАРТОВОГО балансу $100 (фіксовано).
 # Стоп спільний (STOP_ATR × ATR), ціль у кожної стратегії своя: вхід ± rr × відстань до стопу.
 STRATEGIES = {
     "conservative": dict(
         label="Надійна",
         directions={"crypto": ("LONG",), "stock": ("LONG",)},
-        risk_per_trade=0.005,          # 5 од.
-        max_category_risk=0.015,       # ≤ 1.5% у core і окремо в test
+        risk_per_trade=0.01,           # $1.00 — як у balanced: порівнюємо відбір і вето, а не розмір ставки
+        max_category_risk=0.03,        # ≤ 3% = $3.00 у core і окремо в test
         max_open=3,
         rr=2.5,
         min_strength=7,
@@ -46,8 +47,8 @@ STRATEGIES = {
     "balanced": dict(
         label="Збалансована",
         directions={"crypto": ("LONG", "SHORT"), "stock": ("LONG",)},
-        risk_per_trade=0.01,           # 10 од.
-        max_category_risk=0.03,
+        risk_per_trade=0.01,           # $1.00
+        max_category_risk=0.03,        # ≤ 3% = $3.00
         max_open=3,
         rr=2.0,
         min_strength=5,
@@ -58,10 +59,10 @@ STRATEGIES = {
     "aggressive": dict(
         label="Ризикова",
         directions={"crypto": ("LONG", "SHORT"), "stock": ("LONG",)},
-        risk_per_trade=0.02,           # 20 од.
-        max_category_risk=0.06,        # 6% ÷ 2% = фактично 3 позиції за ризиком
-        max_open=4,                    # 4-та можлива лише коли стоп однієї вже переставлено в беззбиток (крок 3)
-        rr=1.5,
+        risk_per_trade=0.03,           # $3.00
+        max_category_risk=0.09,        # ≤ 9% = $9.00 → до 3 позицій за ризиком
+        max_open=3,
+        rr=2.0,
         min_strength=4,
         veto_on=("CRITICAL",),
         max_hold_days=14,
