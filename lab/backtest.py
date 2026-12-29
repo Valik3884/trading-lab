@@ -24,7 +24,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from . import baseline
-from .config import (ASSETS, BENCHMARK, FEE, IN_SAMPLE, MAX_TOTAL_NOTIONAL, MIN_TRADES_FOR_VERDICT, MODELS,
+from . import portfolio as pf
+from .config import (ASSETS, BENCHMARK, FEE, IN_SAMPLE, MIN_TRADES_FOR_VERDICT, MODELS,
                      OUT_OF_SAMPLE, SLIPPAGE, START_BALANCE, STRATEGIES)
 from .data import crypto, derivs, stocks
 from .data.http import cached
@@ -34,7 +35,6 @@ YESTERDAY = (dt.date.today() - dt.timedelta(days=1)).isoformat()
 IS = IN_SAMPLE
 OOS = (OUT_OF_SAMPLE[0], OUT_OF_SAMPLE[1] or YESTERDAY)
 FETCH_FROM = dt.date.fromisoformat(IS[0]) - dt.timedelta(days=330)
-MIN_FILL = 0.25
 CATS = {"core": "crypto", "test": "stock"}
 
 GRID = {   # невелика сітка — щоб не підганяти під шум
@@ -71,68 +71,37 @@ def features(hist, params):
 
 # ---------------------------------------------------------------- один рахунок
 def run_account(st, cat, hist, feats, sigs, fund, start, end, params, tag):
+    """Механіка позицій — з lab/portfolio.py (та сама, що й у живому запуску)."""
     kind = CATS[cat]
     model = params[kind]
     assets = [a["key"] for a in ASSETS if a["category"] == cat]
-    fee, slip = FEE[kind], SLIPPAGE[kind]
     idx = {k: {d: i for i, d in enumerate(feats[k]["date"])} for k in assets}
     dates = sorted({d for k in assets for d in idx[k] if start <= d <= end})
     hold = st["max_hold_days"][kind]
-    cap_notional = st.get("notional_cap", MAX_TOTAL_NOTIONAL)
 
     cash, opened, trades, curve, pending = START_BALANCE, [], [], [], []
     skips, last_close = Counter(), {}
 
-    def risk_now(p):
-        return max(0.0, p["dir"] * (p["entry"] - p["stop"])) * p["qty"]
-
-    def close(p, d, px, why):
+    def finish(p, d, px, why):
         nonlocal cash
-        px *= 1 - p["dir"] * slip
-        gross = p["dir"] * p["qty"] * (px - p["entry"])
-        fee_out = p["qty"] * px * fee
-        cash += gross - fee_out
-        pnl = gross - p["fee_in"] - fee_out + p["funding"]
-        trades.append(dict(strategy=tag, category=cat, asset=p["asset"], side="LONG" if p["dir"] > 0 else "SHORT",
-                           strength=p["strength"], signal_date=p["signal_date"], entry_date=p["entry_date"],
-                           exit_date=d, days=p["bars"], entry=round(p["entry"], 6), exit=round(px, 6),
-                           notional=round(p["notional"], 2), risk=round(p["risk0"], 4), capped=p["capped"],
-                           fees=round(p["fee_in"] + fee_out, 4), funding=round(p["funding"], 4),
-                           pnl=round(pnl, 4), r=round(pnl / p["risk0"], 3), exit_reason=why))
+        t, delta = pf.close(p, d, px, why, kind)
+        cash += delta
+        trades.append(dict(strategy=tag, category=cat, **t))
         opened.remove(p)
 
     for d in dates:
         # 1. входи за сигналами попереднього закриття — найсильніші першими
         for s in sorted(pending, key=lambda s: -s["strength"]):
-            k = s["asset"]
-            i = idx[k].get(d)
+            i = idx[s["asset"]].get(d)
             if i is None:
                 continue
-            if s["direction"] not in st["directions"][kind]:
-                skips["напрямок заборонений"] += 1; continue
-            if s["strength"] < st["min_strength"]:
-                skips["слабкий сигнал"] += 1; continue
-            if s["atr_pct"] > st["extreme_vol_mult"] * s["atr_med90"]:
-                skips["екстремальна волатильність"] += 1; continue
-            if any(p["asset"] == k for p in opened):
-                skips["актив уже в позиції"] += 1; continue
-            if len(opened) >= st["max_open"]:
-                skips["ліміт позицій"] += 1; continue
-            risk_usd = cash * st["risk_per_trade"]
-            if sum(risk_now(p) for p in opened) + risk_usd > cash * st["max_category_risk"] + 1e-9:
-                skips["ліміт ризику категорії"] += 1; continue
-            dr = 1 if s["direction"] == "LONG" else -1
-            entry = feats[k]["o"][i] * (1 + dr * slip)
-            want = risk_usd / (s["stop_dist"] / entry)
-            room = cash * cap_notional - sum(p["notional"] for p in opened)
-            notional = min(want, room)
-            if notional < MIN_FILL * want:
-                skips["немає місця (без плеча)"] += 1; continue
-            qty = notional / entry
-            p = dict(asset=k, dir=dr, strength=s["strength"], signal_date=s["date"], entry_date=d, entry=entry,
-                     qty=qty, notional=notional, stop=entry - dr * s["stop_dist"], best=entry, fee_in=notional * fee,
-                     funding=0.0, bars=0, capped=notional < want - 1e-9, exit_open=False)
-            p["risk0"] = qty * s["stop_dist"]
+            why = pf.prefilter(st, kind, s, opened, cash)
+            p = None
+            if not why:
+                p, why = pf.size(st, kind, s, opened, cash, feats[s["asset"]]["o"][i], d)
+            if why:
+                skips[why] += 1
+                continue
             cash -= p["fee_in"]
             opened.append(p)
         pending = []
@@ -143,38 +112,18 @@ def run_account(st, cat, hist, feats, sigs, fund, start, end, params, tag):
             i = idx[p["asset"]].get(d)
             if i is None:
                 continue
-            o, h, l, c = f["o"][i], f["h"][i], f["l"][i], f["c"][i]
-            ex = None
-            if p["exit_open"]:
-                ex = (o, "відскок")
-            elif p["bars"] > 0 and p["dir"] * (o - p["stop"]) <= 0:
-                ex = (o, "геп через стоп")
-            elif (l <= p["stop"]) if p["dir"] > 0 else (h >= p["stop"]):
-                ex = (p["stop"], "рухомий стоп" if model["model"] == "trend" and p["dir"] * (p["stop"] - p["entry"]) > 0 else "стоп")
-            if kind == "crypto":
-                fr = -p["dir"] * fund[p["asset"]].get(d, 0.0) * p["qty"] * c
-                p["funding"] += fr
-                cash += fr
-            p["bars"] += 1
-            if not ex and p["bars"] >= hold:
-                ex = (c, "час")
+            bar = dict(o=f["o"][i], h=f["h"][i], l=f["l"][i], c=f["c"][i])
+            ind = dict(atr=f["atr"][i], sma5=f["sma5"][i], rsi2=f["rsi2"][i])
+            ex, fund_cash = pf.step(p, bar, ind, kind, model, hold, fund.get(p["asset"], {}).get(d, 0.0))
+            cash += fund_cash
             if ex:
-                close(p, d, *ex)
-                continue
-            if model["model"] == "trend":                       # рухомий стоп — діє з наступної свічки
-                p["best"] = max(p["best"], c) if p["dir"] > 0 else min(p["best"], c)
-                new = p["best"] - p["dir"] * model["trail_atr"] * f["atr"][i]
-                p["stop"] = max(p["stop"], new) if p["dir"] > 0 else min(p["stop"], new)
-            else:                                               # відскок — продаж на наступному відкритті
-                rule = model["exit_rule"]
-                if (rule == "sma5" and c > f["sma5"][i]) or (rule == "rsi2>65" and f["rsi2"][i] > 65):
-                    p["exit_open"] = True
+                finish(p, d, *ex)
 
         # 3. рахунок за ринком на закритті
         for k in assets:
             if d in idx[k]:
                 last_close[k] = feats[k]["c"][idx[k][d]]
-        curve.append((d, cash + sum(p["dir"] * p["qty"] * (last_close[p["asset"]] - p["entry"]) for p in opened)))
+        curve.append((d, cash + sum(pf.unrealized(p, last_close[p["asset"]]) for p in opened)))
 
         # 4. сигнали закриття → входи наступного торгового дня (крім останнього дня періоду)
         if d < end:
@@ -184,7 +133,7 @@ def run_account(st, cat, hist, feats, sigs, fund, start, end, params, tag):
                     pending.append({**s, "asset": k, "date": d})
 
     for p in list(opened):
-        close(p, dates[-1], last_close[p["asset"]], "кінець періоду")
+        finish(p, dates[-1], last_close[p["asset"]], "кінець періоду")
     return trades, curve, skips
 
 

@@ -1,0 +1,51 @@
+name: Щоденний запуск
+
+on:
+  schedule:
+    - cron: "0 7 * * *"    # 09:00 Варшава влітку (UTC+2)
+    - cron: "0 8 * * *"    # 09:00 Варшава взимку (UTC+1)
+    - cron: "0 10 * * *"   # резерв, якщо GitHub затримав запуск; зайве відсіює lab/gate.py
+  workflow_dispatch:        # ручний запуск: Actions → Щоденний запуск → Run workflow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Чи час запускати
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then python -m lab.gate
+          else echo "run=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Позиції, сигнали, ШІ, журнал
+        if: steps.gate.outputs.run == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PYTHONIOENCODING: utf-8
+        run: python -m lab.run_daily
+
+      - name: Зберегти дані в репозиторій
+        if: always() && steps.gate.outputs.run == 'true'   # навіть при збої — щоб не втратити облік витрат
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "Дані $(date -u +%F)"
+          git pull --rebase
+          git push

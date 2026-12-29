@@ -6,21 +6,26 @@
 # ---------- активи (category: core = крипта, test = акції США / ETF) ----------
 ASSETS = [
     # key, категорія, тип, OKX (основне джерело свічок крипти), Coinbase (резерв), Hyperliquid (funding в історії), Yahoo (акції)
-    dict(key="BTC", category="core", kind="crypto", okx="BTC-USDT", coinbase="BTC-USD", hl="BTC"),
-    dict(key="ETH", category="core", kind="crypto", okx="ETH-USDT", coinbase="ETH-USD", hl="ETH"),
-    dict(key="SOL", category="core", kind="crypto", okx="SOL-USDT", coinbase="SOL-USD", hl="SOL"),
-    dict(key="BNB", category="core", kind="crypto", okx="BNB-USDT", coinbase="BNB-USD", hl="BNB"),
-    dict(key="XRP", category="core", kind="crypto", okx="XRP-USDT", coinbase="XRP-USD", hl="XRP"),
-    dict(key="SPY", category="test", kind="stock", yahoo="SPY"),
-    dict(key="QQQ", category="test", kind="stock", yahoo="QQQ"),
-    dict(key="NVDA", category="test", kind="stock", yahoo="NVDA"),
-    dict(key="AAPL", category="test", kind="stock", yahoo="AAPL"),
-    dict(key="MSFT", category="test", kind="stock", yahoo="MSFT"),
+    dict(key="BTC", category="core", kind="crypto", okx="BTC-USDT", coinbase="BTC-USD", hl="BTC",
+         swap="BTC-USDT-SWAP", news="Bitcoin"),
+    dict(key="ETH", category="core", kind="crypto", okx="ETH-USDT", coinbase="ETH-USD", hl="ETH",
+         swap="ETH-USDT-SWAP", news="Ethereum"),
+    dict(key="SOL", category="core", kind="crypto", okx="SOL-USDT", coinbase="SOL-USD", hl="SOL",
+         swap="SOL-USDT-SWAP", news="Solana crypto"),
+    dict(key="BNB", category="core", kind="crypto", okx="BNB-USDT", coinbase="BNB-USD", hl="BNB",
+         swap="BNB-USDT-SWAP", news="BNB Binance coin"),
+    dict(key="XRP", category="core", kind="crypto", okx="XRP-USDT", coinbase="XRP-USD", hl="XRP",
+         swap="XRP-USDT-SWAP", news="XRP Ripple"),
+    dict(key="SPY", category="test", kind="stock", yahoo="SPY", news="S&P 500 SPY"),
+    dict(key="QQQ", category="test", kind="stock", yahoo="QQQ", news="Nasdaq QQQ"),
+    dict(key="NVDA", category="test", kind="stock", yahoo="NVDA", news="Nvidia stock"),
+    dict(key="AAPL", category="test", kind="stock", yahoo="AAPL", news="Apple stock"),
+    dict(key="MSFT", category="test", kind="stock", yahoo="MSFT", news="Microsoft stock"),
 ]
 BENCHMARK = {"core": "BTC", "test": "SPY"}      # «купив і тримай» для порівняння на графіку
 
 # ---------- розклад ----------
-RUN_LOCAL_HOUR = 9           # 09:00 Europe/Warsaw (крипто-свічка доби вже закрита о 01:00)
+RUN_LOCAL_HOUR = 9           # 09:00 Europe/Warsaw (крипто-свічка доби вже закрита о 01:00, сесія США — о 22:00)
 HISTORY_DAYS = 320           # глибина історії для бази (EMA200 + розгін)
 
 # ---------- банк ----------
@@ -106,6 +111,9 @@ VOL_MEDIAN_DAYS = 90         # медіана ATR% для фільтра вол�
 
 # ---------- ШІ (правки 3, 4, 5, 12) ----------
 MODEL = "claude-sonnet-5-5"
+EFFORT = "medium"            # як у Betting Lab: заміряно ~$0.008 за аналіз
+EST_COST_PER_SIGNAL = 0.012  # $ — оцінка з запасом (пакет трейдингу більший); уточнюється за фактом
+NEWS_LIMIT = 8               # заголовків за 48 год у пакеті
 AI_ONLY_ON_SIGNAL = True     # ШІ — ОДИН виклик на сигнал із силою ≥ AI_TRIGGER_STRENGTH; вердикт спільний для 3 стратегій
 AI_SEES_STRATEGY = False     # ШІ не знає, яка стратегія і скільки їх
 AI_SEES_PORTFOLIO = False    # ШІ не бачить балансу, минулих угод і поточного P&L (без «відігрaшу»)
