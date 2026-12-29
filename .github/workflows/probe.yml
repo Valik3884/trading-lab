@@ -1,4 +1,5 @@
 name: Перевірка API з США
+# Запуск: автоматично при зміні probe.py або вручну (Actions → Run workflow).
 
 on:
   push:
