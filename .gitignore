@@ -6,3 +6,17 @@ __pycache__/
 .cache/
 site/
 *.tmp
+
+# захист на майбутнє (аудит 29.12.2026): логи, копії, ключі, бази, службові файли ОС
+*.log
+*.bak
+*.old
+*.local
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db
