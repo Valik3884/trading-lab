@@ -1,0 +1,131 @@
+[
+ {
+  "package": {
+   "id": "check-2026-12-04-BTC",
+   "asset": "BTC",
+   "kind": "crypto",
+   "signal_date": "2026-12-04",
+   "direction": "SHORT",
+   "strength": 7,
+   "model": "trend",
+   "reasons": [
+    "пробій 55-денного мінімуму за трендом EMA200",
+    "EMA50 за трендом",
+    "за 90 днів -43%",
+    "об'єм вище середнього"
+   ],
+   "indicators": {
+    "close": 45490.0,
+    "atr_pct": 8.42,
+    "atr_pct_median90": 2.82,
+    "rsi2": 0.3,
+    "ema20": 60290.0,
+    "ema50": 67470.0,
+    "ema200": 73010.0,
+    "sma200": 71090.0,
+    "change_90d_pct": -43.0,
+    "high_30d": 80910.0,
+    "low_30d": 41540.0
+   },
+   "closes_30d": [
+    76090.0,
+    75850.0,
+    75870.0,
+    74850.0,
+    75360.0,
+    73800.0,
+    74020.0,
+    71460.0,
+    68310.0,
+    64160.0,
+    65350.0,
+    64880.0,
+    64950.0,
+    63070.0,
+    61980.0,
+    58950.0,
+    60210.0,
+    61270.0,
+    61270.0,
+    59830.0,
+    60460.0,
+    60570.0,
+    59920.0,
+    59370.0,
+    60010.0,
+    59620.0,
+    59690.0,
+    58930.0,
+    52850.0,
+    45490.0
+   ],
+   "stop_distance_pct": 37.89,
+   "news_48h": [
+    {
+     "title": "Key facts: Strategy sells shares, buys STRC; pauses Bitcoin buys; reserve pays dividends",
+     "source": "TradingView",
+     "at": "2026-12-29 08:00"
+    },
+    {
+     "title": "Dragonfly’s Haseeb Qureshi Predicts $80K Bitcoin by End of 2027, With Altcoins Outperforming BTC",
+     "source": "FinanceFeeds",
+     "at": "2026-12-29 08:00"
+    },
+    {
+     "title": "Bitcoin Rises as Risk Appetite Improves",
+     "source": "marketscreener.com",
+     "at": "2026-12-29 07:56"
+    },
+    {
+     "title": "Bitcoin Could Be Near The End Of Crypto Winter, But A Quantum Upgrade May Be Its Next Catalyst, Says VanEck’s Matthew Sigel",
+     "source": "Yahoo Finance",
+     "at": "2026-12-29 07:35"
+    },
+    {
+     "title": "BIP-360 Standard Proposed for Bitcoin Wallets",
+     "source": "ForkLog",
+     "at": "2026-12-29 07:29"
+    },
+    {
+     "title": "Bitcoin rebounds above $49,000 after selloff but struggles to hold $50,000",
+     "source": "PRESS Insider",
+     "at": "2026-12-29 07:05"
+    },
+    {
+     "title": "Saylor stops buying Bitcoin",
+     "source": "Cointribune",
+     "at": "2026-12-29 07:05"
+    },
+    {
+     "title": "Bitcoin Lost Nearly Half Its Value This Year — Why Are Most ETF Investors Still Holding On?",
+     "source": "Yahoo Finance",
+     "at": "2026-12-29 06:41"
+    }
+   ],
+   "funding_daily_pct_7d": {
+    "2026-12-23": 0.0286,
+    "2026-12-24": 0.0196,
+    "2026-12-25": 0.0025,
+    "2026-12-26": 0.0043,
+    "2026-12-27": 0.0027,
+    "2026-12-28": 0.0088,
+    "2026-12-29": 0.0057
+   },
+   "open_interest_change_7d_pct": 6.0
+  },
+  "verdict": {
+   "devils_advocate": "Сигнал SHORT надходить після різкого обвалу: за останні два дні ціна впала з 58930 до 45490, RSI2 = 0.3, а 30-денний мінімум 41540 уже поруч. Вхід на 45490 наздоганяє рух (-43% за 90 днів), ATR 8.42% утричі вищий за медіану, а стоп 37.89% нереалістично широкий. Новини 29 грудня вказують на відскок вище 49000, а Strategy призупинила покупки, що дає ризик різкого відкату проти шорту.",
+   "risk_level": "HIGH",
+   "verdict": "WEAKEN",
+   "confidence": 7,
+   "news_impact": "NEUTRAL",
+   "key_risks": [
+    "Наздоганяння обвалу, RSI2 0.3",
+    "Волатильність утричі вища за норму",
+    "Стоп 38% від входу",
+    "Ризик різкого відскоку"
+   ],
+   "summary": "Тренд за шортом, але вхід після обвалу в екстремальній перепроданості з надшироким стопом та ризиком відскоку. Угода прийнятна лише зі зменшеним розміром позиції."
+  }
+ }
+]
