@@ -1,0 +1,251 @@
+{
+ "where": "github-us",
+ "location": {
+  "country": "US",
+  "region": "Virginia",
+  "org": "AS8075 Microsoft Corporation"
+ },
+ "at": "2026-12-29T07:47:17+00:00",
+ "results": [
+  {
+   "group": "crypto-candles",
+   "name": "Binance spot",
+   "status": "BLOCK",
+   "code": 451,
+   "ms": 253,
+   "note": "{   \"code\": 0,   \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.bin"
+  },
+  {
+   "group": "crypto-candles",
+   "name": "Binance (дзеркало data-api)",
+   "status": "OK",
+   "code": 200,
+   "ms": 798,
+   "note": "3 свічок"
+  },
+  {
+   "group": "crypto-candles",
+   "name": "Bybit spot",
+   "status": "BLOCK",
+   "code": 403,
+   "ms": 191,
+   "note": "{     error:The Amazon CloudFront distribution is configured to block access from your country }"
+  },
+  {
+   "group": "crypto-candles",
+   "name": "Coinbase Exchange",
+   "status": "OK",
+   "code": 200,
+   "ms": 48,
+   "note": "350 свічок"
+  },
+  {
+   "group": "crypto-candles",
+   "name": "Kraken",
+   "status": "OK",
+   "code": 200,
+   "ms": 48,
+   "note": "721 записів"
+  },
+  {
+   "group": "crypto-candles",
+   "name": "OKX spot",
+   "status": "OK",
+   "code": 200,
+   "ms": 291,
+   "note": "3 записів"
+  },
+  {
+   "group": "crypto-candles",
+   "name": "CoinGecko",
+   "status": "OK",
+   "code": 200,
+   "ms": 77,
+   "note": "180 свічок"
+  },
+  {
+   "group": "crypto-candles",
+   "name": "Hyperliquid свічки",
+   "status": "OK",
+   "code": 200,
+   "ms": 210,
+   "note": "11 свічок"
+  },
+  {
+   "group": "crypto-bnb",
+   "name": "BNB на Coinbase",
+   "status": "OK",
+   "code": 200,
+   "ms": 29,
+   "note": "350 свічок"
+  },
+  {
+   "group": "crypto-bnb",
+   "name": "BNB на Kraken",
+   "status": "OK",
+   "code": 200,
+   "ms": 129,
+   "note": "є"
+  },
+  {
+   "group": "crypto-bnb",
+   "name": "BNB на OKX",
+   "status": "OK",
+   "code": 200,
+   "ms": 198,
+   "note": "3 записів"
+  },
+  {
+   "group": "crypto-bnb",
+   "name": "BNB на Hyperliquid",
+   "status": "OK",
+   "code": 200,
+   "ms": 211,
+   "note": "11 свічок"
+  },
+  {
+   "group": "crypto-derivs",
+   "name": "Binance futures funding",
+   "status": "BLOCK",
+   "code": 451,
+   "ms": 209,
+   "note": "{   \"code\": 0,   \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.bin"
+  },
+  {
+   "group": "crypto-derivs",
+   "name": "Bybit funding",
+   "status": "BLOCK",
+   "code": 403,
+   "ms": 87,
+   "note": "{     error:The Amazon CloudFront distribution is configured to block access from your country }"
+  },
+  {
+   "group": "crypto-derivs",
+   "name": "OKX funding (історія)",
+   "status": "OK",
+   "code": 200,
+   "ms": 196,
+   "note": "3 записів"
+  },
+  {
+   "group": "crypto-derivs",
+   "name": "OKX open interest",
+   "status": "OK",
+   "code": 200,
+   "ms": 205,
+   "note": "1 записів"
+  },
+  {
+   "group": "crypto-derivs",
+   "name": "Hyperliquid funding + OI",
+   "status": "OK",
+   "code": 200,
+   "ms": 496,
+   "note": "235 активів"
+  },
+  {
+   "group": "crypto-derivs",
+   "name": "Hyperliquid історія funding",
+   "status": "OK",
+   "code": 200,
+   "ms": 201,
+   "note": "72 свічок"
+  },
+  {
+   "group": "sentiment",
+   "name": "Fear & Greed (alternative.me)",
+   "status": "OK",
+   "code": 200,
+   "ms": 336,
+   "note": "3 записів"
+  },
+  {
+   "group": "stocks",
+   "name": "Stooq CSV",
+   "status": "BAD",
+   "code": 200,
+   "ms": 380,
+   "note": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name="
+  },
+  {
+   "group": "stocks",
+   "name": "Yahoo chart API",
+   "status": "OK",
+   "code": 200,
+   "ms": 131,
+   "note": "1 записів"
+  },
+  {
+   "group": "stocks",
+   "name": "Alpha Vantage (демо-ключ)",
+   "status": "OK",
+   "code": 200,
+   "ms": 74,
+   "note": "100 записів"
+  },
+  {
+   "group": "stocks",
+   "name": "Tiingo (без ключа)",
+   "status": "KEY",
+   "code": 403,
+   "ms": 84,
+   "note": "HTTP 403: сервер відповідає, потрібен безкоштовний ключ"
+  },
+  {
+   "group": "stocks",
+   "name": "Finnhub (без ключа)",
+   "status": "KEY",
+   "code": 401,
+   "ms": 137,
+   "note": "HTTP 401: сервер відповідає, потрібен безкоштовний ключ"
+  },
+  {
+   "group": "news",
+   "name": "GDELT",
+   "status": "LIMIT",
+   "code": 429,
+   "ms": 12143,
+   "note": "Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us"
+  },
+  {
+   "group": "news",
+   "name": "Google News RSS",
+   "status": "OK",
+   "code": 200,
+   "ms": 547,
+   "note": "104 новин"
+  },
+  {
+   "group": "news",
+   "name": "Yahoo Finance RSS",
+   "status": "OK",
+   "code": 200,
+   "ms": 119,
+   "note": "18 новин"
+  },
+  {
+   "group": "news",
+   "name": "CoinDesk RSS",
+   "status": "LIMIT",
+   "code": 429,
+   "ms": 72,
+   "note": "<!DOCTYPE html><html lang=\"en\" data-astro-cid-4wdtffzm><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width="
+  },
+  {
+   "group": "news",
+   "name": "Cointelegraph RSS",
+   "status": "OK",
+   "code": 200,
+   "ms": 43,
+   "note": "30 новин"
+  },
+  {
+   "group": "news",
+   "name": "CryptoPanic (без ключа)",
+   "status": "KEY",
+   "code": 403,
+   "ms": 79,
+   "note": "HTTP 403: сервер відповідає, потрібен безкоштовний ключ"
+  }
+ ]
+}
