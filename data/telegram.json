@@ -1,0 +1,12 @@
+{
+ "balances": {
+  "conservative|core": 100.0,
+  "balanced|core": 100.0,
+  "aggressive|core": 100.0,
+  "conservative|test": 100.0,
+  "balanced|test": 100.0,
+  "aggressive|test": 100.0
+ },
+ "trades": 0,
+ "day": "2026-12-29"
+}

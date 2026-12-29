@@ -1,0 +1,9 @@
+date,account,equity,cash,open,shadow_open,pending
+2026-12-29,conservative|core,100.0,100.0,0,0,0
+2026-12-29,conservative|test,100.0,100.0,0,0,0
+2026-12-29,balanced|core,100.0,100.0,0,0,0
+2026-12-29,balanced|test,100.0,100.0,0,0,0
+2026-12-29,aggressive|core,100.0,100.0,0,0,0
+2026-12-29,aggressive|test,100.0,100.0,0,0,0
+2026-12-29,bench|core,99.9,,,,
+2026-12-29,bench|test,99.95,,,,

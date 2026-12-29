@@ -1,0 +1,204 @@
+{
+ "generated": "2026-12-29T17:39:26+00:00",
+ "started": "2026-12-29",
+ "budget": {
+  "today": 0.0049,
+  "month": 0.0049,
+  "daily_cap": 0.25,
+  "monthly_cap": 5.0
+ },
+ "accounts": {
+  "conservative|core": {
+   "strategy": "conservative",
+   "label": "Надійна",
+   "category": "core",
+   "equity": 100.0,
+   "cash": 100.0,
+   "roi": 0.0,
+   "max_dd": 0.0,
+   "open": 0,
+   "pending": 0,
+   "real": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "sum_r": 0,
+    "avg_r": null,
+    "pnl": 0
+   },
+   "to_verdict": 30,
+   "shadow": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "sum_r": 0,
+    "avg_r": null,
+    "pnl": 0,
+    "open": 0,
+    "veto_value_r": 0
+   }
+  },
+  "conservative|test": {
+   "strategy": "conservative",
+   "label": "Надійна",
+   "category": "test",
+   "equity": 100.0,
+   "cash": 100.0,
+   "roi": 0.0,
+   "max_dd": 0.0,
+   "open": 0,
+   "pending": 0,
+   "real": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "sum_r": 0,
+    "avg_r": null,
+    "pnl": 0
+   },
+   "to_verdict": 30,
+   "shadow": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "sum_r": 0,
+    "avg_r": null,
+    "pnl": 0,
+    "open": 0,
+    "veto_value_r": 0
+   }
+  },
+  "balanced|core": {
+   "strategy": "balanced",
+   "label": "Збалансована",
+   "category": "core",
+   "equity": 100.0,
+   "cash": 100.0,
+   "roi": 0.0,
+   "max_dd": 0.0,
+   "open": 0,
+   "pending": 0,
+   "real": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "sum_r": 0,
+    "avg_r": null,
+    "pnl": 0
+   },
+   "to_verdict": 30,
+   "shadow": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "sum_r": 0,
+    "avg_r": null,
+    "pnl": 0,
+    "open": 0,
+    "veto_value_r": 0
+   }
+  },
+  "balanced|test": {
+   "strategy": "balanced",
+   "label": "Збалансована",
+   "category": "test",
+   "equity": 100.0,
+   "cash": 100.0,
+   "roi": 0.0,
+   "max_dd": 0.0,
+   "open": 0,
+   "pending": 0,
+   "real": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "sum_r": 0,
+    "avg_r": null,
+    "pnl": 0
+   },
+   "to_verdict": 30,
+   "shadow": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "sum_r": 0,
+    "avg_r": null,
+    "pnl": 0,
+    "open": 0,
+    "veto_value_r": 0
+   }
+  },
+  "aggressive|core": {
+   "strategy": "aggressive",
+   "label": "Ризикова",
+   "category": "core",
+   "equity": 100.0,
+   "cash": 100.0,
+   "roi": 0.0,
+   "max_dd": 0.0,
+   "open": 0,
+   "pending": 0,
+   "real": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "sum_r": 0,
+    "avg_r": null,
+    "pnl": 0
+   },
+   "to_verdict": 30,
+   "shadow": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "sum_r": 0,
+    "avg_r": null,
+    "pnl": 0,
+    "open": 0,
+    "veto_value_r": 0
+   }
+  },
+  "aggressive|test": {
+   "strategy": "aggressive",
+   "label": "Ризикова",
+   "category": "test",
+   "equity": 100.0,
+   "cash": 100.0,
+   "roi": 0.0,
+   "max_dd": 0.0,
+   "open": 0,
+   "pending": 0,
+   "real": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "sum_r": 0,
+    "avg_r": null,
+    "pnl": 0
+   },
+   "to_verdict": 30,
+   "shadow": {
+    "trades": 0,
+    "win_rate": null,
+    "profit_factor": null,
+    "sum_r": 0,
+    "avg_r": null,
+    "pnl": 0,
+    "open": 0,
+    "veto_value_r": 0
+   }
+  }
+ },
+ "benchmark": {
+  "core": {
+   "asset": "BTC",
+   "since": "2026-12-28",
+   "roi": -0.001
+  },
+  "test": {
+   "asset": "SPY",
+   "since": "2026-12-28",
+   "roi": -0.0005
+  }
+ }
+}
