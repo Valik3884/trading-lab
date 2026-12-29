@@ -1,0 +1,247 @@
+{
+ "where": "local",
+ "location": {},
+ "at": "2026-12-29T07:28:17+00:00",
+ "results": [
+  {
+   "group": "crypto-candles",
+   "name": "Binance spot",
+   "status": "OK",
+   "code": 200,
+   "ms": 408,
+   "note": "3 свічок"
+  },
+  {
+   "group": "crypto-candles",
+   "name": "Binance (дзеркало data-api)",
+   "status": "OK",
+   "code": 200,
+   "ms": 1042,
+   "note": "3 свічок"
+  },
+  {
+   "group": "crypto-candles",
+   "name": "Bybit spot",
+   "status": "OK",
+   "code": 200,
+   "ms": 292,
+   "note": "3 записів"
+  },
+  {
+   "group": "crypto-candles",
+   "name": "Coinbase Exchange",
+   "status": "OK",
+   "code": 200,
+   "ms": 160,
+   "note": "350 свічок"
+  },
+  {
+   "group": "crypto-candles",
+   "name": "Kraken",
+   "status": "OK",
+   "code": 200,
+   "ms": 149,
+   "note": "721 записів"
+  },
+  {
+   "group": "crypto-candles",
+   "name": "OKX spot",
+   "status": "OK",
+   "code": 200,
+   "ms": 386,
+   "note": "3 записів"
+  },
+  {
+   "group": "crypto-candles",
+   "name": "CoinGecko",
+   "status": "OK",
+   "code": 200,
+   "ms": 126,
+   "note": "180 свічок"
+  },
+  {
+   "group": "crypto-candles",
+   "name": "Hyperliquid свічки",
+   "status": "OK",
+   "code": 200,
+   "ms": 368,
+   "note": "11 свічок"
+  },
+  {
+   "group": "crypto-bnb",
+   "name": "BNB на Coinbase",
+   "status": "OK",
+   "code": 200,
+   "ms": 115,
+   "note": "350 свічок"
+  },
+  {
+   "group": "crypto-bnb",
+   "name": "BNB на Kraken",
+   "status": "OK",
+   "code": 200,
+   "ms": 168,
+   "note": "є"
+  },
+  {
+   "group": "crypto-bnb",
+   "name": "BNB на OKX",
+   "status": "OK",
+   "code": 200,
+   "ms": 347,
+   "note": "3 записів"
+  },
+  {
+   "group": "crypto-bnb",
+   "name": "BNB на Hyperliquid",
+   "status": "OK",
+   "code": 200,
+   "ms": 346,
+   "note": "11 свічок"
+  },
+  {
+   "group": "crypto-derivs",
+   "name": "Binance futures funding",
+   "status": "OK",
+   "code": 200,
+   "ms": 388,
+   "note": "3 свічок"
+  },
+  {
+   "group": "crypto-derivs",
+   "name": "Bybit funding",
+   "status": "OK",
+   "code": 200,
+   "ms": 280,
+   "note": "3 записів"
+  },
+  {
+   "group": "crypto-derivs",
+   "name": "OKX funding (історія)",
+   "status": "OK",
+   "code": 200,
+   "ms": 351,
+   "note": "3 записів"
+  },
+  {
+   "group": "crypto-derivs",
+   "name": "OKX open interest",
+   "status": "OK",
+   "code": 200,
+   "ms": 349,
+   "note": "1 записів"
+  },
+  {
+   "group": "crypto-derivs",
+   "name": "Hyperliquid funding + OI",
+   "status": "OK",
+   "code": 200,
+   "ms": 620,
+   "note": "235 активів"
+  },
+  {
+   "group": "crypto-derivs",
+   "name": "Hyperliquid історія funding",
+   "status": "OK",
+   "code": 200,
+   "ms": 353,
+   "note": "72 свічок"
+  },
+  {
+   "group": "sentiment",
+   "name": "Fear & Greed (alternative.me)",
+   "status": "OK",
+   "code": 200,
+   "ms": 431,
+   "note": "3 записів"
+  },
+  {
+   "group": "stocks",
+   "name": "Stooq CSV",
+   "status": "BAD",
+   "code": 200,
+   "ms": 175,
+   "note": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name="
+  },
+  {
+   "group": "stocks",
+   "name": "Yahoo chart API",
+   "status": "OK",
+   "code": 200,
+   "ms": 253,
+   "note": "1 записів"
+  },
+  {
+   "group": "stocks",
+   "name": "Alpha Vantage (демо-ключ)",
+   "status": "OK",
+   "code": 200,
+   "ms": 371,
+   "note": "100 записів"
+  },
+  {
+   "group": "stocks",
+   "name": "Tiingo (без ключа)",
+   "status": "KEY",
+   "code": 403,
+   "ms": 480,
+   "note": "HTTP 403: сервер відповідає, потрібен безкоштовний ключ"
+  },
+  {
+   "group": "stocks",
+   "name": "Finnhub (без ключа)",
+   "status": "KEY",
+   "code": 401,
+   "ms": 266,
+   "note": "HTTP 401: сервер відповідає, потрібен безкоштовний ключ"
+  },
+  {
+   "group": "news",
+   "name": "GDELT",
+   "status": "LIMIT",
+   "code": 429,
+   "ms": 11531,
+   "note": "Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us"
+  },
+  {
+   "group": "news",
+   "name": "Google News RSS",
+   "status": "OK",
+   "code": 200,
+   "ms": 323,
+   "note": "104 новин"
+  },
+  {
+   "group": "news",
+   "name": "Yahoo Finance RSS",
+   "status": "OK",
+   "code": 200,
+   "ms": 344,
+   "note": "18 новин"
+  },
+  {
+   "group": "news",
+   "name": "CoinDesk RSS",
+   "status": "LIMIT",
+   "code": 429,
+   "ms": 233,
+   "note": "<!DOCTYPE html><html lang=\"en\" data-astro-cid-4wdtffzm><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width="
+  },
+  {
+   "group": "news",
+   "name": "Cointelegraph RSS",
+   "status": "OK",
+   "code": 200,
+   "ms": 131,
+   "note": "30 новин"
+  },
+  {
+   "group": "news",
+   "name": "CryptoPanic (без ключа)",
+   "status": "KEY",
+   "code": 403,
+   "ms": 129,
+   "note": "HTTP 403: сервер відповідає, потрібен безкоштовний ключ"
+  }
+ ]
+}
