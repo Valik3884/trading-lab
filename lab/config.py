@@ -5,17 +5,17 @@
 
 # ---------- активи (category: core = крипта, test = акції США / ETF) ----------
 ASSETS = [
-    # key, category, тип, тікер у джерелі даних, біржовий символ для деривативів, еталон категорії
-    dict(key="BTC", category="core", kind="crypto", candles="BTC-USD", perp="BTC", enabled=True),
-    dict(key="ETH", category="core", kind="crypto", candles="ETH-USD", perp="ETH", enabled=True),
-    dict(key="SOL", category="core", kind="crypto", candles="SOL-USD", perp="SOL", enabled=True),
-    dict(key="BNB", category="core", kind="crypto", candles="BNB-USD", perp="BNB", enabled=True),
-    dict(key="XRP", category="core", kind="crypto", candles="XRP-USD", perp="XRP", enabled=True),
-    dict(key="SPY", category="test", kind="stock", candles="SPY", enabled=True),
-    dict(key="QQQ", category="test", kind="stock", candles="QQQ", enabled=True),
-    dict(key="NVDA", category="test", kind="stock", candles="NVDA", enabled=True),
-    dict(key="AAPL", category="test", kind="stock", candles="AAPL", enabled=True),
-    dict(key="MSFT", category="test", kind="stock", candles="MSFT", enabled=True),
+    # key, категорія, тип, OKX (основне джерело свічок крипти), Coinbase (резерв), Hyperliquid (funding в історії), Yahoo (акції)
+    dict(key="BTC", category="core", kind="crypto", okx="BTC-USDT", coinbase="BTC-USD", hl="BTC"),
+    dict(key="ETH", category="core", kind="crypto", okx="ETH-USDT", coinbase="ETH-USD", hl="ETH"),
+    dict(key="SOL", category="core", kind="crypto", okx="SOL-USDT", coinbase="SOL-USD", hl="SOL"),
+    dict(key="BNB", category="core", kind="crypto", okx="BNB-USDT", coinbase="BNB-USD", hl="BNB"),
+    dict(key="XRP", category="core", kind="crypto", okx="XRP-USDT", coinbase="XRP-USD", hl="XRP"),
+    dict(key="SPY", category="test", kind="stock", yahoo="SPY"),
+    dict(key="QQQ", category="test", kind="stock", yahoo="QQQ"),
+    dict(key="NVDA", category="test", kind="stock", yahoo="NVDA"),
+    dict(key="AAPL", category="test", kind="stock", yahoo="AAPL"),
+    dict(key="MSFT", category="test", kind="stock", yahoo="MSFT"),
 ]
 BENCHMARK = {"core": "BTC", "test": "SPY"}      # «купив і тримай» для порівняння на графіку
 
