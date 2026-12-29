@@ -1,0 +1,37 @@
+name: Перевірка ШІ
+
+on:
+  push:
+    branches: [main]
+    paths: ["lab/ai_check.py", ".github/workflows/ai-check.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Один запит до ШІ
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PYTHONIOENCODING: utf-8
+        run: python -m lab.ai_check
+      - name: Зберегти облік витрат
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "Перевірка ШІ $(date -u +%F)"
+          git pull --rebase
+          git push
