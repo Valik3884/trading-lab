@@ -1,23 +1,32 @@
-"""Базова математична модель: один розрахунок на актив на день, спільний для 3 стратегій.
+"""Базова математична модель v2: один розрахунок на актив на день, спільний для 3 стратегій.
 
-Сигнал рахується за ЗАКРИТОЮ денною свічкою i. Вхід — на відкритті наступної (i+1).
-Сила 0–10 = сума балів (максимум 10):
-  тренд   ціна з потрібного боку EMA200 (обов'язкова умова) .... 2
-          EMA50 з потрібного боку EMA200 ......................... 1
-  імпульс EMA20 з потрібного боку EMA50 .......................... 1
-          MACD з потрібного боку сигнальної ...................... 1
-          гістограма MACD зростає в бік угоди за 3 дні ........... 1
-  RSI     у робочій зоні 45–68 (для SHORT дзеркально 32–55) ...... 2
-          перекуплено > 75 (для SHORT < 25) ...................... −2
-  місце   не далі 1 ATR від EMA20 (вхід на відкаті) .............. 1
-          далі 3 ATR від EMA20 (наздоганяння) .................... −2
-          пробій 20-денного максимуму (для SHORT мінімуму) ....... 1
-Стоп = 1.5 × ATR(14) від входу. Ціль кожна стратегія ставить сама (rr × відстань до стопу).
+Сигнал рахується за ЗАКРИТОЮ денною свічкою i, вхід — на відкритті наступної.
+
+КРИПТА — «тренд» (LONG і SHORT):
+  умова   закриття вище максимуму попередніх N днів І вище EMA200 (SHORT — дзеркально) .. 2
+  сила    EMA50 за трендом EMA200 ............................................ 2
+          90-денна зміна ціни за трендом ...................................... 2
+          сильне закриття (у верхній чверті свічки) ........................... 1
+          об'єм вище середнього за 20 днів .................................... 1
+          не перегріто: ціна ≤ 2.5 ATR від EMA20 .............................. 1
+          спокійна волатильність: ATR% ≤ 1.2 × медіани 90 днів ................ 1
+  вихід   рухомий стоп: найкраще закриття з моменту входу − k × ATR; цілі немає.
+
+АКЦІЇ — «купівля відкату» (лише LONG):
+  умова   закриття вище SMA200 І RSI(2) < поріг
+  сила    глибина провалу: RSI(2) < 5 → 3, інакше 2
+          SMA50 вище SMA200 ................................................... 2
+          ціна більш ніж на 5% вище SMA200 (сильний тренд) .................... 2
+          3+ дні падіння поспіль .............................................. 1
+          падіння за 5 днів ≥ 1.5 ATR ......................................... 1
+          без паніки: ATR% ≤ 1.5 × медіани 90 днів ............................ 1
+  вихід   закриття вище SMA5 → продаж на наступному відкритті; аварійний стоп k × ATR.
 """
 from . import indicators as ind
-from .config import ATR_PERIOD, STOP_ATR, VOL_MEDIAN_DAYS
+from .config import ATR_PERIOD, MODELS, VOL_MEDIAN_DAYS
 
-WARMUP = 210   # барів до першого сигналу (EMA200 + запас)
+VERSION = "v2-2026-12-29"
+WARMUP = 210
 
 
 def prepare(bars):
@@ -25,64 +34,95 @@ def prepare(bars):
     h = [b["h"] for b in bars]
     l = [b["l"] for b in bars]
     c = [b["c"] for b in bars]
-    line, sig, hist = ind.macd(c)
+    v = [b["v"] for b in bars]
     a = ind.atr(h, l, c, ATR_PERIOD)
     a_pct = [x / y if x is not None else None for x, y in zip(a, c)]
-    return dict(
-        date=[b["date"] for b in bars], o=o, h=h, l=l, c=c,
-        ema20=ind.ema(c, 20), ema50=ind.ema(c, 50), ema200=ind.ema(c, 200),
-        rsi=ind.rsi(c, 14), macd=line, macd_sig=sig, hist=hist,
-        atr=a, atr_pct=a_pct, atr_med=ind.rolling_median(a_pct, VOL_MEDIAN_DAYS),
-        hh20=ind.rolling(h, 20, max, shift=1), ll20=ind.rolling(l, 20, min, shift=1),
-    )
+    f = dict(date=[b["date"] for b in bars], o=o, h=h, l=l, c=c, v=v,
+             ema20=ind.ema(c, 20), ema50=ind.ema(c, 50), ema200=ind.ema(c, 200),
+             sma5=ind.rolling(c, 5, lambda w: sum(w) / 5), sma50=ind.rolling(c, 50, lambda w: sum(w) / 50),
+             sma200=ind.rolling(c, 200, lambda w: sum(w) / 200),
+             rsi2=ind.rsi(c, 2), atr=a, atr_pct=a_pct, atr_med=ind.rolling_median(a_pct, VOL_MEDIAN_DAYS),
+             vol20=ind.rolling(v, 20, lambda w: sum(w) / 20, shift=1),
+             roc90=[c[i] / c[i - 90] - 1 if i >= 90 else None for i in range(len(c))])
+    f["hh"], f["ll"] = {}, {}
+    return f
 
 
-def signal_at(f, i):
-    """Сигнал за закритою свічкою i, або None, якщо бракує історії."""
-    if i < WARMUP:
+def _hl(f, n):
+    if n not in f["hh"]:
+        f["hh"][n] = ind.rolling(f["h"], n, max, shift=1)
+        f["ll"][n] = ind.rolling(f["l"], n, min, shift=1)
+    return f["hh"][n], f["ll"][n]
+
+
+def _snap(f, i):
+    return dict(close=f["c"][i], atr=f["atr"][i], atr_pct=f["atr_pct"][i], atr_med90=f["atr_med"][i],
+                rsi2=None if f["rsi2"][i] is None else round(f["rsi2"][i], 1))
+
+
+def trend_signal(f, i, p):
+    hh, ll = _hl(f, p["breakout"])
+    need = (f["ema200"][i], f["ema50"][i], f["atr"][i], f["atr_med"][i], hh[i], f["roc90"][i], f["vol20"][i])
+    if i < WARMUP or None in need:
         return None
-    c, e20, e50, e200 = f["c"][i], f["ema20"][i], f["ema50"][i], f["ema200"][i]
-    a, r, hist, hist3 = f["atr"][i], f["rsi"][i], f["hist"][i], f["hist"][i - 3]
-    if None in (e200, a, r, hist, hist3, f["atr_med"][i], f["hh20"][i]):
+    c, e200, a = f["c"][i], f["ema200"][i], f["atr"][i]
+    if c > hh[i] and c > e200:
+        side = 1
+    elif c < ll[i] and c < e200:
+        side = -1
+    else:
         return None
-    side = 1 if c > e200 else -1 if c < e200 else 0
-    snap = dict(close=c, ema20=e20, ema50=e50, ema200=e200, rsi=round(r, 1), macd_hist=hist,
-                atr=a, atr_pct=f["atr_pct"][i], atr_med90=f["atr_med"][i])
-    if side == 0:
-        return dict(direction="NONE", strength=0, reasons=[], **snap)
-
-    score, why = 2, ["ціна вище EMA200" if side > 0 else "ціна нижче EMA200"]
-    if side * (e50 - e200) > 0:
-        score += 1; why.append("EMA50 за трендом")
-    if side * (e20 - e50) > 0:
-        score += 1; why.append("EMA20 за трендом")
-    if side * (f["macd"][i] - f["macd_sig"][i]) > 0:
-        score += 1; why.append("MACD за трендом")
-    if side * (hist - hist3) > 0:
-        score += 1; why.append("імпульс MACD росте")
-    rf = r if side > 0 else 100 - r
-    if 45 <= rf <= 68:
-        score += 2; why.append(f"RSI {r:.0f} у робочій зоні")
-    elif rf > 75:
-        score -= 2; why.append(f"RSI {r:.0f} — перегрів")
-    ext = side * (c - e20) / a
-    if ext > 3:
-        score -= 2; why.append(f"ціна за {ext:.1f} ATR від EMA20 — наздоганяння")
-    elif 0 <= ext <= 1:
-        score += 1; why.append("вхід на відкаті до EMA20")
-    if (side > 0 and c > f["hh20"][i]) or (side < 0 and c < f["ll20"][i]):
-        score += 1; why.append("пробій 20-денного діапазону")
-
-    return dict(direction="LONG" if side > 0 else "SHORT", strength=max(0, min(10, score)),
-                stop_dist=STOP_ATR * a, reasons=why, **snap)
+    score = 2
+    why = [f"пробій {p['breakout']}-денного {'максимуму' if side > 0 else 'мінімуму'} за трендом EMA200"]
+    if side * (f["ema50"][i] - e200) > 0:
+        score += 2; why.append("EMA50 за трендом")
+    if side * f["roc90"][i] > 0:
+        score += 2; why.append(f"за 90 днів {f['roc90'][i] * 100:+.0f}%")
+    rng = f["h"][i] - f["l"][i]
+    pos = (c - f["l"][i]) / rng if rng else 0.5
+    if (side > 0 and pos >= 0.75) or (side < 0 and pos <= 0.25):
+        score += 1; why.append("сильне закриття")
+    if f["v"][i] > f["vol20"][i]:
+        score += 1; why.append("об'єм вище середнього")
+    if side * (c - f["ema20"][i]) / a <= 2.5:
+        score += 1; why.append("не перегріто")
+    if f["atr_pct"][i] <= 1.2 * f["atr_med"][i]:
+        score += 1; why.append("спокійна волатильність")
+    return dict(direction="LONG" if side > 0 else "SHORT", strength=score, model="trend",
+                stop_dist=p["trail_atr"] * a, reasons=why, **_snap(f, i))
 
 
-def signals(bars):
-    """{date: сигнал} для всієї історії активу — рахується один раз."""
+def pullback_signal(f, i, p):
+    need = (f["sma200"][i], f["sma50"][i], f["rsi2"][i], f["atr"][i], f["atr_med"][i])
+    if i < WARMUP or None in need:
+        return None
+    c, r2, a = f["c"][i], f["rsi2"][i], f["atr"][i]
+    if not (c > f["sma200"][i] and r2 < p["rsi2_entry"]):
+        return None
+    score = 3 if r2 < 5 else 2
+    why = [f"RSI(2) {r2:.1f} — короткий провал у висхідному тренді"]
+    if f["sma50"][i] > f["sma200"][i]:
+        score += 2; why.append("SMA50 вище SMA200")
+    if c > 1.05 * f["sma200"][i]:
+        score += 2; why.append("ціна >5% над SMA200")
+    if all(f["c"][i - k] < f["c"][i - k - 1] for k in range(3)):
+        score += 1; why.append("3+ дні падіння поспіль")
+    if f["c"][i - 5] - c >= 1.5 * a:
+        score += 1; why.append("різке падіння за 5 днів")
+    if f["atr_pct"][i] <= 1.5 * f["atr_med"][i]:
+        score += 1; why.append("без паніки")
+    return dict(direction="LONG", strength=score, model="pullback",
+                stop_dist=p["stop_atr"] * a, reasons=why, **_snap(f, i))
+
+
+def signals(bars, kind, params=None):
+    """(f, {date: сигнал}) — фічі потрібні бектесту для рухомого стопу і виходу на відскоку."""
+    p = params or MODELS[kind]
     f = prepare(bars)
+    fn = trend_signal if p["model"] == "trend" else pullback_signal
     out = {}
     for i in range(len(bars)):
-        s = signal_at(f, i)
-        if s and s["direction"] != "NONE":
+        s = fn(f, i, p)
+        if s:
             out[f["date"][i]] = s
-    return out
+    return f, out

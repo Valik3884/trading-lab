@@ -1,0 +1,176 @@
+{
+ "period": [
+  "2024-01-01",
+  "2025-12-31"
+ ],
+ "rule": "max ROI/|maxDD| (Balanced, ≥30 угод)",
+ "grid": {
+  "crypto": [
+   {
+    "params": {
+     "model": "trend",
+     "breakout": 20,
+     "trail_atr": 2.5
+    },
+    "trades": 80,
+    "roi": -0.108,
+    "max_dd": -0.2096,
+    "pf": 0.71,
+    "score": -0.515
+   },
+   {
+    "params": {
+     "model": "trend",
+     "breakout": 20,
+     "trail_atr": 3.5
+    },
+    "trades": 58,
+    "roi": -0.0322,
+    "max_dd": -0.1259,
+    "pf": 0.86,
+    "score": -0.256
+   },
+   {
+    "params": {
+     "model": "trend",
+     "breakout": 20,
+     "trail_atr": 4.5
+    },
+    "trades": 47,
+    "roi": 0.0346,
+    "max_dd": -0.0838,
+    "pf": 1.19,
+    "score": 0.413
+   },
+   {
+    "params": {
+     "model": "trend",
+     "breakout": 55,
+     "trail_atr": 2.5
+    },
+    "trades": 55,
+    "roi": -0.0872,
+    "max_dd": -0.1746,
+    "pf": 0.67,
+    "score": -0.499
+   },
+   {
+    "params": {
+     "model": "trend",
+     "breakout": 55,
+     "trail_atr": 3.5
+    },
+    "trades": 41,
+    "roi": -0.007,
+    "max_dd": -0.0983,
+    "pf": 0.95,
+    "score": -0.071
+   },
+   {
+    "params": {
+     "model": "trend",
+     "breakout": 55,
+     "trail_atr": 4.5
+    },
+    "trades": 36,
+    "roi": 0.0465,
+    "max_dd": -0.0894,
+    "pf": 1.32,
+    "score": 0.52
+   }
+  ],
+  "stock": [
+   {
+    "params": {
+     "model": "pullback",
+     "rsi2_entry": 10,
+     "exit_rule": "sma5",
+     "stop_atr": 2.0
+    },
+    "trades": 68,
+    "roi": 0.1329,
+    "max_dd": -0.0431,
+    "pf": 2.14,
+    "score": 2.658
+   },
+   {
+    "params": {
+     "model": "pullback",
+     "rsi2_entry": 10,
+     "exit_rule": "sma5",
+     "stop_atr": 3.0
+    },
+    "trades": 65,
+    "roi": 0.1127,
+    "max_dd": -0.0227,
+    "pf": 3.36,
+    "score": 2.254
+   },
+   {
+    "params": {
+     "model": "pullback",
+     "rsi2_entry": 10,
+     "exit_rule": "sma5",
+     "stop_atr": 4.0
+    },
+    "trades": 64,
+    "roi": 0.0873,
+    "max_dd": -0.0166,
+    "pf": 3.78,
+    "score": 1.746
+   },
+   {
+    "params": {
+     "model": "pullback",
+     "rsi2_entry": 10,
+     "exit_rule": "rsi2>65",
+     "stop_atr": 2.0
+    },
+    "trades": 66,
+    "roi": 0.1408,
+    "max_dd": -0.0454,
+    "pf": 2.16,
+    "score": 2.816
+   },
+   {
+    "params": {
+     "model": "pullback",
+     "rsi2_entry": 10,
+     "exit_rule": "rsi2>65",
+     "stop_atr": 3.0
+    },
+    "trades": 63,
+    "roi": 0.1221,
+    "max_dd": -0.0243,
+    "pf": 3.63,
+    "score": 2.442
+   },
+   {
+    "params": {
+     "model": "pullback",
+     "rsi2_entry": 10,
+     "exit_rule": "rsi2>65",
+     "stop_atr": 4.0
+    },
+    "trades": 62,
+    "roi": 0.0858,
+    "max_dd": -0.0224,
+    "pf": 3.23,
+    "score": 1.716
+   }
+  ]
+ },
+ "chosen": {
+  "crypto": {
+   "model": "trend",
+   "breakout": 55,
+   "trail_atr": 4.5
+  },
+  "stock": {
+   "model": "pullback",
+   "rsi2_entry": 10,
+   "exit_rule": "rsi2>65",
+   "stop_atr": 2.0
+  }
+ }
+}
