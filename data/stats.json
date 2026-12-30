@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-29T17:39:26+00:00",
+ "generated": "2026-12-30T14:59:45+00:00",
  "started": "2026-12-29",
  "budget": {
-  "today": 0.0049,
+  "today": 0.0,
   "month": 0.0049,
   "daily_cap": 0.25,
   "monthly_cap": 5.0
@@ -193,12 +193,12 @@
   "core": {
    "asset": "BTC",
    "since": "2026-12-28",
-   "roi": -0.001
+   "roi": -0.0202
   },
   "test": {
    "asset": "SPY",
    "since": "2026-12-28",
-   "roi": -0.0005
+   "roi": -0.0036
   }
  }
 }
