@@ -28,6 +28,11 @@ def main():
     crons = re.findall(r'cron:\s*"(\d+) (\d+) \* \* \*"', yml)
     check(len(crons) >= 4, "замало cron")
     check(all(int(m) != 0 for m, _ in crons), "cron рівно о :00 — GitHub їх часто пропускає")
+    # Зовнішні будильники: workflow_dispatch без force проходить ту саму перевірку gate (без дублів)
+    check("workflow_dispatch:" in yml and "force:" in yml, "немає workflow_dispatch з параметром force")
+    check('= "workflow_dispatch" ]; then python -m lab.gate' in yml, "виклик через API обходить gate → можливі дублі")
+    check("inputs.force" in yml, "force не перевіряється")
+
 
     # 1. Потрібні спроби є і взимку, і влітку; жодна не переходить на інший день
     for day in (WINTER, SUMMER):

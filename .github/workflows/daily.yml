@@ -14,7 +14,14 @@ on:
     - cron: "47 8 * * *"    # літо 10:47 · зима 09:47
     - cron: "17 9 * * *"    # зима 10:17 · літо 11:17
     - cron: "47 9 * * *"    # зима 10:47 · літо 11:47
-  workflow_dispatch:        # ручний запуск: Actions → Щоденний запуск → Run workflow
+  # Зовнішні будильники (cron-job.org, Cloudflare) і кнопка Run workflow. Без force — та сама перевірка gate,
+  # що й для cron: повторний виклик того ж дня завершиться за ~20 с, без дублів угод.
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Запустити навіть якщо сьогодні вже був запуск або ще немає 09:00"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["web/**", "lab/site.py"]   # зміни сторінки — лише перебудувати її, без запуску бота
@@ -50,7 +57,8 @@ jobs:
         id: gate
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then python -m lab.gate
-          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "run=true" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then echo "run=true" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then python -m lab.gate
           else echo "run=false" >> "$GITHUB_OUTPUT"; fi
 
       - name: Позиції, сигнали, ШІ, журнал
