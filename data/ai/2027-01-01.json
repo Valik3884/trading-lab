@@ -1,0 +1,121 @@
+[
+ {
+  "package": {
+   "id": "2026-12-31-AAPL",
+   "asset": "AAPL",
+   "kind": "stock",
+   "signal_date": "2026-12-31",
+   "direction": "LONG",
+   "strength": 8,
+   "model": "pullback",
+   "reasons": [
+    "RSI(2) 6.1 — короткий провал у висхідному тренді",
+    "SMA50 вище SMA200",
+    "ціна >5% над SMA200",
+    "3+ дні падіння поспіль",
+    "без паніки"
+   ],
+   "indicators": {
+    "close": 337.3,
+    "atr_pct": 1.83,
+    "atr_pct_median90": 2.17,
+    "rsi2": 6.1,
+    "ema20": 341.6,
+    "ema50": 342.0,
+    "ema200": 317.4,
+    "sma200": 314.1,
+    "change_90d_pct": 8.7,
+    "high_30d": 359.5,
+    "low_30d": 323.2
+   },
+   "closes_30d": [
+    352.5,
+    349.2,
+    342.6,
+    349.1,
+    354.1,
+    355.6,
+    358.5,
+    354.0,
+    351.2,
+    351.0,
+    346.9,
+    345.9,
+    349.5,
+    354.0,
+    352.3,
+    341.4,
+    338.6,
+    332.7,
+    327.7,
+    326.6,
+    328.7,
+    337.8,
+    342.0,
+    341.5,
+    342.4,
+    345.7,
+    343.8,
+    343.4,
+    340.0,
+    337.3
+   ],
+   "stop_distance_pct": 3.66,
+   "news_48h": [
+    {
+     "title": "Dan Niles Names AAPL, GOOGL, AMZN and META as His Top Stock Picks for 2027 — But Warns of a Rocky Q1",
+     "source": "Benzinga",
+     "at": "2027-01-01 06:57"
+    },
+    {
+     "title": "My Top 5 Stocks to Buy for 2027 Include Only 1 Tech Stock",
+     "source": "The Motley Fool",
+     "at": "2027-01-01 06:22"
+    },
+    {
+     "title": "Memory Wins Despite Halved Stock Prices as Nvidia Falls and Apple Rises",
+     "source": "조선일보",
+     "at": "2027-01-01 05:49"
+    },
+    {
+     "title": "Did Apple's stock split make shareholders richer for NASDAQ:AAPL by chanceuponatrade",
+     "source": "TradingView",
+     "at": "2027-01-01 05:30"
+    },
+    {
+     "title": "RKLB Stock Slips Overnight: Rocket Lab Protests Blue Origin’s $700M NASA Mars Deal, Calls Review ‘Punitive’",
+     "source": "Stocktwits",
+     "at": "2027-01-01 01:27"
+    },
+    {
+     "title": "Magnificent Seven End 2026 Roughly Flat: Apple Surges 24%, Nvidia Plunges 28%",
+     "source": "BigGo Finance",
+     "at": "2027-01-01 01:05"
+    },
+    {
+     "title": "Apple (AAPL) Is Carrying A Record $14.5 Billion Of Inventory",
+     "source": "Yahoo Finance",
+     "at": "2027-01-01 00:11"
+    },
+    {
+     "title": "Apple stock closes 2026 up 24%, beats Magnificent Seven peers",
+     "source": "news.lavx.hu",
+     "at": "2026-12-31 23:01"
+    }
+   ]
+  },
+  "verdict": {
+   "devils_advocate": "Ціна впала 5 днів поспіль з 345,7 до 337,3, а EMA20 і EMA50 (341,6 та 342,0) все ще вище закриття, тож відкат може тривати. Кінець року й початок січня мають тонку ліквідність, а Dan Niles застерігає про «хиткий Q1». Рекордні запаси на $14,5 млрд — додатковий фундаментальний шум.",
+   "risk_level": "LOW",
+   "verdict": "CONFIRM",
+   "confidence": 6,
+   "news_impact": "NEUTRAL",
+   "key_risks": [
+    "Тонка ліквідність на зламі року",
+    "Попередження про хиткий Q1",
+    "Рекордні запаси Apple"
+   ],
+   "summary": "Новини переважно нейтральні: підсумки року та прогнози, прямих негативних тригерів для AAPL немає. Волатильність нижча за медіану, стоп 3,66% стандартний, тренд висхідний — контекст підтримує угоду."
+  }
+ }
+]

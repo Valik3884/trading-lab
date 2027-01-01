@@ -2,28 +2,28 @@
  "version": 1,
  "started": "2026-12-29",
  "last_bar": {
-  "BTC": "2026-12-30",
-  "ETH": "2026-12-30",
-  "SOL": "2026-12-30",
-  "BNB": "2026-12-30",
-  "XRP": "2026-12-30",
-  "SPY": "2026-12-30",
-  "QQQ": "2026-12-30",
-  "NVDA": "2026-12-30",
-  "AAPL": "2026-12-30",
-  "MSFT": "2026-12-30"
+  "BTC": "2026-12-31",
+  "ETH": "2026-12-31",
+  "SOL": "2026-12-31",
+  "BNB": "2026-12-31",
+  "XRP": "2026-12-31",
+  "SPY": "2026-12-31",
+  "QQQ": "2026-12-31",
+  "NVDA": "2026-12-31",
+  "AAPL": "2026-12-31",
+  "MSFT": "2026-12-31"
  },
  "last_signal": {
-  "BTC": "2026-12-30",
-  "ETH": "2026-12-30",
-  "SOL": "2026-12-30",
-  "BNB": "2026-12-30",
-  "XRP": "2026-12-30",
-  "SPY": "2026-12-30",
-  "QQQ": "2026-12-30",
-  "NVDA": "2026-12-30",
-  "AAPL": "2026-12-30",
-  "MSFT": "2026-12-30"
+  "BTC": "2026-12-31",
+  "ETH": "2026-12-31",
+  "SOL": "2026-12-31",
+  "BNB": "2026-12-31",
+  "XRP": "2026-12-31",
+  "SPY": "2026-12-31",
+  "QQQ": "2026-12-31",
+  "NVDA": "2026-12-31",
+  "AAPL": "2026-12-31",
+  "MSFT": "2026-12-31"
  },
  "accounts": {
   "conservative|core": {
@@ -36,7 +36,23 @@
    "cash": 100.0,
    "open": [],
    "shadow": [],
-   "pending": []
+   "pending": [
+    {
+     "sig": {
+      "asset": "AAPL",
+      "date": "2026-12-31",
+      "direction": "LONG",
+      "strength": 8,
+      "stop_dist": 12.333290326425287,
+      "atr_pct": 0.018280750033147657,
+      "atr_med90": 0.021749990943332426
+     },
+     "book": "real",
+     "ai_risk": "LOW",
+     "ai_verdict": "CONFIRM",
+     "signal_id": "2026-12-31-AAPL"
+    }
+   ]
   },
   "balanced|core": {
    "cash": 100.0,
@@ -48,7 +64,23 @@
    "cash": 100.0,
    "open": [],
    "shadow": [],
-   "pending": []
+   "pending": [
+    {
+     "sig": {
+      "asset": "AAPL",
+      "date": "2026-12-31",
+      "direction": "LONG",
+      "strength": 8,
+      "stop_dist": 12.333290326425287,
+      "atr_pct": 0.018280750033147657,
+      "atr_med90": 0.021749990943332426
+     },
+     "book": "real",
+     "ai_risk": "LOW",
+     "ai_verdict": "CONFIRM",
+     "signal_id": "2026-12-31-AAPL"
+    }
+   ]
   },
   "aggressive|core": {
    "cash": 100.0,
@@ -60,7 +92,23 @@
    "cash": 100.0,
    "open": [],
    "shadow": [],
-   "pending": []
+   "pending": [
+    {
+     "sig": {
+      "asset": "AAPL",
+      "date": "2026-12-31",
+      "direction": "LONG",
+      "strength": 8,
+      "stop_dist": 12.333290326425287,
+      "atr_pct": 0.018280750033147657,
+      "atr_med90": 0.021749990943332426
+     },
+     "book": "real",
+     "ai_risk": "LOW",
+     "ai_verdict": "CONFIRM",
+     "signal_id": "2026-12-31-AAPL"
+    }
+   ]
   }
  },
  "bench": {

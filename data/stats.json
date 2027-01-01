@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-31T10:10:43+00:00",
+ "generated": "2027-01-01T08:08:30+00:00",
  "started": "2026-12-29",
  "budget": {
-  "today": 0.0,
-  "month": 0.0049,
+  "today": 0.0045,
+  "month": 0.0045,
   "daily_cap": 0.25,
   "monthly_cap": 5.0
  },
@@ -47,7 +47,7 @@
    "roi": 0.0,
    "max_dd": 0.0,
    "open": 0,
-   "pending": 0,
+   "pending": 1,
    "real": {
     "trades": 0,
     "win_rate": null,
@@ -107,7 +107,7 @@
    "roi": 0.0,
    "max_dd": 0.0,
    "open": 0,
-   "pending": 0,
+   "pending": 1,
    "real": {
     "trades": 0,
     "win_rate": null,
@@ -167,7 +167,7 @@
    "roi": 0.0,
    "max_dd": 0.0,
    "open": 0,
-   "pending": 0,
+   "pending": 1,
    "real": {
     "trades": 0,
     "win_rate": null,
@@ -193,12 +193,12 @@
   "core": {
    "asset": "BTC",
    "since": "2026-12-28",
-   "roi": 0.019
+   "roi": 0.0065
   },
   "test": {
    "asset": "SPY",
    "since": "2026-12-28",
-   "roi": -0.0126
+   "roi": -0.021
   }
  }
 }
