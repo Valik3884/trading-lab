@@ -31,3 +31,11 @@ date,account,equity,cash,open,shadow_open,pending
 2027-01-01,aggressive|test,100.0,100.0,0,0,1
 2027-01-01,bench|core,100.6543,,,,
 2027-01-01,bench|test,97.8971,,,,
+2027-01-02,conservative|core,100.0,100.0,0,0,0
+2027-01-02,conservative|test,100.0,100.0,0,0,1
+2027-01-02,balanced|core,100.0,100.0,0,0,0
+2027-01-02,balanced|test,100.0,100.0,0,0,1
+2027-01-02,aggressive|core,100.0,100.0,0,0,0
+2027-01-02,aggressive|test,100.0,100.0,0,0,1
+2027-01-02,bench|core,96.5562,,,,
+2027-01-02,bench|test,97.8971,,,,
